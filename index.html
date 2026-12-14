@@ -604,22 +604,13 @@
         </button>
 
         <div id="lottery-backdrop" class="min-h-full flex items-center justify-center p-4 py-16 sm:p-8">
-            <div class="relative w-full max-w-4xl bg-surface border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="relative w-full max-w-4xl bg-surface border-2 border-white/60 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.12)]">
                 <!-- フォーム入力画面 -->
                 <div id="lottery-form-view" class="grid grid-cols-1 md:grid-cols-12">
                     <!-- 左側：対象ソフビ画像スライダー＆注意事項＆スペックプレビュー -->
-                    <div class="md:col-span-5 bg-[#090707] relative flex flex-col justify-between p-6 sm:p-8 border-b md:border-b-0 md:border-r border-white/[0.08]">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="lottery-item-badge" class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-200">
-                                AMABIE-CHAN #1
-                            </span>
-                            <span id="lottery-item-limit" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-accent/20 border border-accent/40 text-sky-200 uppercase">
-                                LIMITED 50 PCS
-                            </span>
-                        </div>
-
+                    <div class="md:col-span-5 bg-[#090707] relative flex flex-col justify-between p-6 sm:p-8 border-b md:border-b-0 md:border-r border-white/25">
                         <!-- ギャラリー切り替えエリア -->
-                        <div class="relative my-4 sm:my-5 flex items-center justify-center aspect-square group">
+                        <div class="relative my-2 sm:my-4 flex items-center justify-center aspect-square group">
                             <img id="lottery-item-img" 
                                  src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg" 
                                  alt="Lottery Target Sofvi" 
@@ -805,44 +796,24 @@
                         </div>
 
                         <!-- ミニサムネイル切り替えバー -->
-                        <div id="lottery-thumbs-container" class="flex items-center justify-center gap-2.5 mb-4"></div>
-
-                        <div class="pt-4 border-t border-white/[0.08] space-y-1">
-                            <p class="font-mono text-[10px] text-accent uppercase tracking-widest">TARGET ITEM</p>
-                            <h4 id="lottery-item-name" class="font-mono font-extrabold text-lg sm:text-xl text-white leading-snug">
-                                YOGEN-CHAN — Green Holiday / AMABIE-CHAN —Red Holiday
-                            </h4>
-                            <p id="lottery-item-price" class="font-mono text-xs sm:text-sm text-zinc-300 font-semibold pt-1">
-                                PRICE: 各16,000円（税込）
-                            </p>
-                        </div>
+                        <div id="lottery-thumbs-container" class="flex items-center justify-center gap-2.5"></div>
                     </div>
 
                     <!-- 右側：エントリーフォーム -->
                     <div class="md:col-span-7 overflow-hidden">
-                        <div class="relative h-32 sm:h-40 w-full bg-[#090707] overflow-hidden border-b border-white/[0.08]">
-                            <img id="lottery-top-banner-img"
-                                 src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-2720x1530_v-frms_webp_8f457fb8-c416-4187-beb5-4c0c7df5022a.jpg"
-                                 alt="Lottery Top View"
-                                 draggable="false"
-                                 class="w-full h-full object-cover object-center opacity-60 scale-105 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/65 to-black/30"></div>
-                            <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                            <div class="absolute bottom-3 left-6 sm:left-8 right-6 sm:right-8 z-[2]">
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/40 text-sky-200 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                                    OFFICIAL LOTTERY ENTRY
-                                </div>
-                                <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white tracking-tight drop-shadow-md">
-                                    抽選販売エントリーフォーム
-                                </h3>
+                        <div class="p-6 sm:p-8 pb-4 sm:pb-5 border-b border-white/[0.08]">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/40 text-sky-200 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-2">
+                                OFFICIAL LOTTERY ENTRY
                             </div>
+                            <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                                抽選販売エントリーフォーム
+                            </h3>
+                            <p id="lottery-target-title" class="font-mono text-xs text-zinc-400 mt-2">
+                                ENTRY PERIOD: 2026.12.13 — 12.17 23:59
+                            </p>
                         </div>
 
                         <div class="p-6 sm:p-8 pt-4 sm:pt-5">
-                            <p id="lottery-target-title" class="font-mono text-xs text-zinc-400 pb-4 border-b border-white/[0.08]">
-                                ENTRY PERIOD: 2026.12.13 — 12.17 23:59
-                            </p>
-
                             <iframe name="gas-hidden-iframe" id="gas-hidden-iframe" class="hidden"></iframe>
 
                             <form id="lottery-entry-form" 
@@ -854,29 +825,31 @@
 
                                 <!-- 希望アイテム選択チェックボックス（2種） -->
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1.5">希望アイテム / DESIRED ITEM <span class="text-accent">*</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1.5">希望アイテム / DESIRED ITEM <span class="text-accent">*</span></label>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/10 hover:border-emerald-500/60 cursor-pointer transition-colors">
+                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
                                             <input type="checkbox" name="desiredItems" value="YOGEN-CHAN — Green Holiday" checked
-                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/20 bg-obsidian text-emerald-500 focus:ring-emerald-500">
+                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-emerald-500 focus:ring-emerald-500">
                                             <div class="min-w-0">
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                                                     <span class="font-mono text-xs font-bold text-white truncate">緑のヨゲンちゃん</span>
                                                 </div>
                                                 <p class="font-mono text-[10px] text-zinc-400 truncate">YOGEN-CHAN Green Holiday</p>
+                                                <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
                                             </div>
                                         </label>
 
-                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/10 hover:border-red-500/60 cursor-pointer transition-colors">
+                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
                                             <input type="checkbox" name="desiredItems" value="AMABIE-CHAN — Red Holiday" checked
-                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/20 bg-obsidian text-red-500 focus:ring-red-500">
+                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-red-500 focus:ring-red-500">
                                             <div class="min-w-0">
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span>
                                                     <span class="font-mono text-xs font-bold text-white truncate">赤のアマビエちゃん</span>
                                                 </div>
                                                 <p class="font-mono text-[10px] text-zinc-400 truncate">AMABIE-CHAN Red Holiday</p>
+                                                <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
                                             </div>
                                         </label>
                                     </div>
@@ -886,64 +859,69 @@
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">お名前 / FULL NAME <span class="text-accent">*</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">お名前 / FULL NAME <span class="text-accent">*</span></label>
                                     <input type="text" name="name" required placeholder="山田 太郎 / Taro Yamada"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                     <div>
-                                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">メールアドレス / EMAIL <span class="text-accent">*</span></label>
+                                        <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">メールアドレス / EMAIL <span class="text-accent">*</span></label>
                                         <input type="email" name="email" required placeholder="example@email.com"
-                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                     </div>
 
                                     <div>
-                                        <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">電話番号 / PHONE <span class="text-accent">*</span></label>
+                                        <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">電話番号 / PHONE <span class="text-accent">*</span></label>
                                         <input type="tel" name="phone" required placeholder="090-0000-0000"
-                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">Country (overseas only) <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">Country (overseas only) <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
                                     <input type="text" name="country" placeholder="Japan / USA / Taiwan..."
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
                                 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">郵便番号 / POSTAL CODE <span class="text-accent">*</span></label>
-                                    <input type="text" name="postalCode" required placeholder="000-0000"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">郵便番号 / POSTAL CODE <span class="text-accent">*</span></label>
+                                    <div class="relative">
+                                        <input type="text" id="lottery-postal-input" name="postalCode" required placeholder="0000000（ハイフンなし可・住所自動入力）"
+                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
+                                        <span id="postal-lookup-status" class="hidden absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-accent">
+                                            検索中...
+                                        </span>
+                                    </div>
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">配送先住所 / SHIPPING ADDRESS <span class="text-accent">*</span></label>
-                                    <input type="text" name="address" required placeholder="東京都渋谷区..."
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">配送先住所 / SHIPPING ADDRESS <span class="text-accent">*</span></label>
+                                    <input type="text" id="lottery-address-input" name="address" required placeholder="東京都渋谷区...（番地・建物名までご記入ください）"
+                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">X (Twitter) ID <span class="text-accent">*</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">X (Twitter) ID <span class="text-accent">*</span></label>
                                     <input type="text" name="twitter" required placeholder="@p9toys"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">Instagram ID <span class="text-accent">*</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">Instagram ID <span class="text-accent">*</span></label>
                                     <input type="text" name="instagram" required placeholder="@p9toys"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors">
+                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
                                 <div>
-                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">コメント・メッセージ / COMMENT <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
+                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">コメント・メッセージ / COMMENT <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
                                     <textarea name="comment" rows="2" placeholder="作品へのメッセージやご要望などがあればご記入ください（任意）"
-                                              class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                                              class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors resize-none"></textarea>
                                 </div>
 
                                 <div class="pt-1">
-                                    <label class="flex items-start gap-2.5 cursor-pointer text-xs text-zinc-400 leading-relaxed">
-                                        <input type="checkbox" required class="mt-0.5 rounded border-white/20 bg-charcoal text-accent focus:ring-accent">
+                                    <label class="flex items-start gap-2.5 cursor-pointer text-xs text-zinc-300 leading-relaxed">
+                                        <input type="checkbox" required class="mt-0.5 rounded border-white/60 bg-charcoal text-accent focus:ring-white">
                                         <span>お一人様1回限りのご応募となります。当選者様へのみメールにて決済・発送のご案内をお送りいたします。</span>
                                     </label>
                                 </div>
@@ -1418,10 +1396,6 @@
             const successView = document.getElementById('lottery-success-view');
             const closedView = document.getElementById('lottery-closed-view');
 
-            document.getElementById('lottery-item-badge').textContent = `${item.char} #${item.id}`;
-            document.getElementById('lottery-item-limit').textContent = limitText || `LIMITED ${item.edition}`;
-            document.getElementById('lottery-item-name').textContent = `${item.char} #${item.id} — ${item.color}`;
-            document.getElementById('lottery-item-price').textContent = `PRICE: ${price || '各16,000円（税込）'}`;
             document.getElementById('lottery-hidden-target').value = `${item.char} #${item.id} — ${item.color}`;
 
             lotteryGalleryImages = [
@@ -1743,6 +1717,56 @@
                 };
 
                 desiredCheckboxes.forEach(cb => cb.addEventListener('change', syncDesiredItems));
+
+                // 郵便番号（ハイフンなし7桁・ありどちらも対応）からの住所自動入力
+                const postalInput = document.getElementById('lottery-postal-input');
+                const addressInput = document.getElementById('lottery-address-input');
+                const postalStatus = document.getElementById('postal-lookup-status');
+                let lastSearchedZip = '';
+
+                if (postalInput && addressInput) {
+                    postalInput.addEventListener('input', async () => {
+                        // 全角数字を半角に変換し、ハイフンやスペースを除去して7桁抽出
+                        const normalized = postalInput.value
+                            .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                            .replace(/[^0-9]/g, '');
+
+                        if (normalized.length === 7 && normalized !== lastSearchedZip) {
+                            lastSearchedZip = normalized;
+                            if (postalStatus) {
+                                postalStatus.textContent = '検索中...';
+                                postalStatus.classList.remove('hidden', 'text-red-400', 'text-emerald-400');
+                                postalStatus.classList.add('text-accent');
+                            }
+                            try {
+                                const res = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${normalized}`);
+                                const data = await res.json();
+                                if (data && data.results && data.results.length > 0) {
+                                    const r = data.results[0];
+                                    const autoAddr = `${r.address1}${r.address2}${r.address3}`;
+                                    addressInput.value = autoAddr;
+                                    addressInput.focus();
+                                    // カーソルを末尾に移動して番地をすぐ入力できるようにする
+                                    addressInput.setSelectionRange(autoAddr.length, autoAddr.length);
+                                    if (postalStatus) {
+                                        postalStatus.textContent = '自動入力完了 ✓';
+                                        postalStatus.classList.remove('text-accent');
+                                        postalStatus.classList.add('text-emerald-400');
+                                    }
+                                } else if (postalStatus) {
+                                    postalStatus.textContent = '該当なし';
+                                    postalStatus.classList.remove('text-accent');
+                                    postalStatus.classList.add('text-red-400');
+                                }
+                            } catch (err) {
+                                if (postalStatus) postalStatus.classList.add('hidden');
+                            }
+                        } else if (normalized.length < 7) {
+                            lastSearchedZip = '';
+                            if (postalStatus) postalStatus.classList.add('hidden');
+                        }
+                    });
+                }
 
                 lotteryForm.addEventListener('submit', (e) => {
                     if (isLotteryExpired()) {
