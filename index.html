@@ -168,11 +168,7 @@
             0%, 100% { height: 25%; }
             50% { height: 100%; }
         }
-        .eq-bar-playing {
-            animation: eqBounce 0.9s ease-in-out infinite;
-        }
-
-        /* LOTTERY OPEN 枠をゆっくり一周する光のビームアニメーション（青系） */
+        /* LOTTERY OPEN 枠をゆっくり一周する光のビームアニメーション（サムネイル色連動対応） */
         @property --border-angle {
             syntax: '<angle>';
             initial-value: 0deg;
@@ -184,6 +180,10 @@
         }
         .lottery-glow-card {
             position: relative;
+            --beam-base: rgba(239, 68, 68, 0.25);
+            --beam-main: #EF4444;
+            --beam-glow: #FCA5A5;
+            transition: box-shadow 1s ease-in-out, border-color 1s ease-in-out;
         }
         .lottery-glow-card::before {
             content: '';
@@ -193,12 +193,12 @@
             padding: 1.5px;
             background: conic-gradient(
                 from var(--border-angle),
-                rgba(14, 165, 233, 0.25) 0deg,
-                rgba(14, 165, 233, 0.25) 265deg,
-                #0EA5E9 315deg,
-                #7DD3FC 342deg,
+                var(--beam-base) 0deg,
+                var(--beam-base) 265deg,
+                var(--beam-main) 315deg,
+                var(--beam-glow) 342deg,
                 #FFFFFF 352deg,
-                #0EA5E9 360deg
+                var(--beam-main) 360deg
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
@@ -368,26 +368,37 @@
                 </h2>
             </div>
             <p class="font-mono text-xs text-zinc-400">
-                アマビエちゃん ＆ ヨゲンちゃん 最新リリース情報
+                最新リリース＆抽選情報
             </p>
         </div>
 
         <!-- ニュース＆抽選カードグリッド -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-            <!-- ピックアップ：抽選エントリー誘導カード -->
-            <div class="lottery-glow-card lg:col-span-12 relative rounded-3xl bg-gradient-to-br from-surface via-charcoal to-[#09090B] border border-accent/25 overflow-hidden shadow-[0_15px_45px_rgba(14,165,233,0.14)] grid grid-cols-1 sm:grid-cols-12">
-                <div class="absolute -top-24 -right-24 w-64 h-64 bg-accent/15 blur-[80px] rounded-full pointer-events-none"></div>
+            <!-- ピックアップ：抽選エントリー誘導カード（横幅いっぱい・自動スライドショー＆ビーム色連動付き） -->
+            <div id="news-lottery-card" class="lottery-glow-card lg:col-span-12 relative rounded-3xl bg-gradient-to-br from-surface via-charcoal to-[#09090B] border border-red-500/30 overflow-hidden shadow-[0_15px_45px_rgba(239,68,68,0.16)] grid grid-cols-1 sm:grid-cols-12">
+                <!-- 背景アクセントグロー（サムネイル色連動） -->
+                <div id="news-lottery-ambient-glow" class="absolute -top-24 -right-24 w-64 h-64 bg-red-500/15 blur-[80px] rounded-full pointer-events-none transition-colors duration-1000"></div>
 
-                <!-- 左側：ピックアップソフビ写真 -->
-                <div class="sm:col-span-5 relative bg-[#090707] flex items-center justify-center p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08] aspect-square sm:aspect-auto">
-                    <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg"
-                         alt="AMABIE-CHAN & YOGEN-CHAN"
+                <!-- 左側：ピックアップソフビ写真（自動スライドショー対応・サイズ完全統一） -->
+                <div class="sm:col-span-5 relative bg-[#090707] flex items-center justify-center p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08] aspect-square sm:aspect-auto min-h-[260px] sm:min-h-[300px] overflow-hidden">
+                    <img id="news-lottery-slide-a"
+                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg"
+                         alt="AMABIE-CHAN #01"
                          draggable="false"
-                         class="w-full h-full max-h-[240px] sm:max-h-[280px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)] transition-transform duration-500 hover:scale-105">
+                         class="absolute inset-0 m-auto p-6 w-full h-full max-w-[260px] max-h-[260px] sm:max-w-[280px] sm:max-h-[280px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)] transition-opacity duration-1000 ease-in-out opacity-100">
+                    <img id="news-lottery-slide-b"
+                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg"
+                         alt="YOGEN-CHAN #01"
+                         draggable="false"
+                         class="absolute inset-0 m-auto p-6 w-full h-full max-w-[260px] max-h-[260px] sm:max-w-[280px] sm:max-h-[280px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)] transition-opacity duration-1000 ease-in-out opacity-0">
                     <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                    <span class="absolute top-3.5 left-3.5 z-[2] font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-200">
+                    <span id="news-lottery-slide-badge" class="absolute top-3.5 left-3.5 z-[2] font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-200">
                         AMABIE-CHAN #01
                     </span>
+                    <div class="absolute bottom-3.5 right-3.5 z-[2] flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
+                        <span id="news-lottery-dot-0" class="w-1.5 h-1.5 rounded-full bg-emerald-400 transition-all"></span>
+                        <span id="news-lottery-dot-1" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></span>
+                    </div>
                 </div>
 
                 <!-- 右側：詳細テキスト＆エントリーボタン -->
@@ -405,7 +416,7 @@
                         </div>
 
                         <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-snug mb-2.5">
-                            赤のアマビエちゃん&緑のヨゲンちゃん 抽選エントリー開始
+                            赤のアマビエちゃん&amp;緑のヨゲンちゃん 抽選エントリー開始
                         </h3>
 
                         <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">
@@ -415,7 +426,7 @@
 
                     <div class="pt-4 border-t border-white/[0.08] space-y-3.5">
                         <div class="font-mono text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
-                            <span>PRICE: <strong class="text-white">各¥16,000 (+TAX)</strong></span>
+                            <span>PRICE: <strong class="text-white">各16,000円（税込）</strong></span>
                             <span id="lottery-deadline-display" class="text-zinc-300">〜 12.17 23:59</span>
                         </div>
 
@@ -425,7 +436,7 @@
                             <span id="lottery-countdown-text" class="text-accent font-bold tracking-wider">計算中...</span>
                         </div>
 
-                        <button id="news-lottery-open-btn" onclick="openLotteryModal(1, '¥18,000 (+TAX)', 'LIMITED 50 PCS')" 
+                        <button id="news-lottery-open-btn" onclick="openLotteryModal(1, '各16,000円（税込）', 'LIMITED 50 PCS')" 
                                 class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-accent hover:bg-sky-600 text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg shadow-accent/25 hover:scale-[1.01] active:scale-[0.99]">
                             <span id="news-lottery-btn-label">抽選エントリーフォームへ</span>
                             <svg id="news-lottery-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -435,49 +446,7 @@
                     </div>
                 </div>
             </div>
-
-            <!-- サブニュースリスト（非表示） -->
-            <div class="hidden lg:col-span-5 flex-col gap-4">
-                <article class="flex-1 rounded-2xl bg-charcoal border border-white/[0.07] hover:border-white/[0.16] p-4 sm:p-5 flex gap-4 items-center transition-colors">
-                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-[#090707] border border-white/[0.08] flex-shrink-0 overflow-hidden">
-                        <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-1200x1350_v-fms_webp_b45100d4-6b98-427f-93dd-83b58d50ed6b.jpg"
-                             alt="YOGEN-CHAN #1"
-                             draggable="false"
-                             class="w-full h-full object-contain p-1.5">
-                        <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                    </div>
-
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-mono font-bold text-sm sm:text-base text-white leading-snug mb-1.5">
-                            相棒キャラクター「ヨゲンちゃん #1」製作進行中
-                        </h4>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            次期ラインナップや先行抽選情報は、本サイトおよび公式Instagramにて随時アナウンスいたします。
-                        </p>
-                    </div>
-                </article>
-
-                <article class="flex-1 rounded-2xl bg-charcoal border border-white/[0.07] hover:border-white/[0.16] p-4 sm:p-5 flex gap-4 items-center transition-colors">
-                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-[#090707] border border-white/[0.08] flex-shrink-0 overflow-hidden">
-                        <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-2446x1728_v-frms_webp_21d40a0c-6c72-443f-80fc-3112ad3a2b0b.jpg"
-                             alt="p9toys Studio"
-                             draggable="false"
-                             class="w-full h-full object-cover opacity-85">
-                        <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                    </div>
-
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-mono font-bold text-sm sm:text-base text-white leading-snug mb-1.5">
-                            新カラーバリエーション＆特別塗装モデル準備中
-                        </h4>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            アマビエちゃん・ヨゲンちゃんの新作情報は公式X・Instagramでも公開中です。
-                        </p>
-                    </div>
-                </article>
-            </div>
         </div>
-       
     </section>
 
     <!-- メインコンテンツ：アーカイブ一覧 -->
@@ -488,17 +457,17 @@
             <div>
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-2">Complete Catalog</p>
                 <h2 class="font-mono font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
-                    ARCHIVE <span id="archive-count-label" class="text-zinc-500 font-mono text-lg sm:text-2xl font-normal ml-2">(5)</span>
+                    ARCHIVE <span id="archive-count-label" class="text-zinc-500 font-mono text-lg sm:text-2xl font-normal ml-2">(4)</span>
                 </h2>
             </div>
 
             <!-- キャラクター & エディション別フィルター -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Archive Filter">
                 <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-white text-black font-semibold whitespace-nowrap">
-                    All (5)
+                    All (4)
                 </button>
                 <button data-filter="char:AMABIE-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
-                    AMABIE-CHAN (3)
+                    AMABIE-CHAN (2)
                 </button>
                 <button data-filter="char:YOGEN-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
                     YOGEN-CHAN (2)
@@ -523,16 +492,16 @@
     <footer class="border-t border-white/[0.06] bg-charcoal/50 py-12 sm:py-16">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="text-center sm:text-left">
-                <div class="font-mono font-extrabold text-lg text-white tracking-wider">
+                <div class="font-mono font-bold text-lg text-white tracking-wider">
                     AMABIE-CHAN &amp; YOGEN-CHAN
                 </div>
                 <p class="font-mono text-xs text-zinc-500 mt-1 tracking-widest uppercase">
-                    PRODUCED BY p9toys / OFFICIAL ARCHIVE
+                    Everywhere is our power spot!!
                 </p>
             </div>
             
             <div class="font-mono text-xs text-zinc-600 text-center sm:text-right">
-                <p>SOFT VINYL FIGURE ARCHIVE / AMABIE-CHAN &amp; YOGEN-CHAN</p>
+                <p>SOFT VINYL FIGURE ARCHIVE / p9toys</p>
             </div>
         </div>
     </footer>
@@ -549,7 +518,7 @@
             <div class="relative w-full max-w-4xl bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
                 <!-- 左側：ソフビ写真 -->
                 <div class="md:col-span-7 bg-[#090707] relative flex items-center justify-center p-6 sm:p-10 aspect-square md:aspect-auto">
-                    <img id="modal-img" src="" alt="Sofvi" draggable="false" class="w-full h-full max-h-[340px] sm:max-h-[480px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] transition-transform duration-500">
+                    <img id="modal-img" src="" alt="Sofvi Detail" draggable="false" class="w-full h-full max-h-[340px] sm:max-h-[480px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] transition-transform duration-500">
                     <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
                     <span id="modal-num-badge" class="absolute top-4 left-4 sm:top-5 sm:left-5 font-mono text-xs px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">
                         #01
@@ -560,10 +529,10 @@
                 <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-surface">
                     <div>
                         <div class="flex items-center gap-2 font-mono text-xs text-accent uppercase tracking-widest mb-2">
-                            <span>p9toys Official Archive</span>
+                            <span>p9toys Official</span>
                         </div>
                         <h3 id="modal-char" class="font-mono font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                            AMABIE-CHAN
+                            YOGEN-CHAN Green Holiday
                         </h3>
                         <p id="modal-color" class="font-mono font-semibold text-base sm:text-lg text-zinc-200 mt-1">
                             Colorway Name
@@ -585,11 +554,12 @@
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">CHARACTER</dt>
-                                <dd id="modal-spec-char" class="text-zinc-200 font-semibold">AMABIE-CHAN</dd>
+                                <dd id="modal-spec-char" class="text-zinc-200 font-semibold">YOGEN-CHAN</dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">COLOR</dt>
-                                <dd id="modal-spec-color" class="text-zinc-200 font-semibold text-right">OG First Edition</dd>
+                                <dd id="modal-spec-color" class="text-zinc-200 font-semibold text-right">Green Holiday
+                                </dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">EDITION</dt>
@@ -840,10 +810,10 @@
                         <div class="pt-4 border-t border-white/[0.08] space-y-1">
                             <p class="font-mono text-[10px] text-accent uppercase tracking-widest">TARGET ITEM</p>
                             <h4 id="lottery-item-name" class="font-mono font-extrabold text-lg sm:text-xl text-white leading-snug">
-                                AMABIE-CHAN #1 — OG First Edition
+                                YOGEN-CHAN — Green Holiday / AMABIE-CHAN —Red Holiday
                             </h4>
                             <p id="lottery-item-price" class="font-mono text-xs sm:text-sm text-zinc-300 font-semibold pt-1">
-                                PRICE: ¥18,000 (+TAX)
+                                PRICE: 各16,000円（税込）
                             </p>
                         </div>
                     </div>
@@ -870,7 +840,7 @@
 
                         <div class="p-6 sm:p-8 pt-4 sm:pt-5">
                             <p id="lottery-target-title" class="font-mono text-xs text-zinc-400 pb-4 border-b border-white/[0.08]">
-                                ENTRY PERIOD: 2026.12.13 — 12.14 23:59
+                                ENTRY PERIOD: 2026.12.13 — 12.17 23:59
                             </p>
 
                             <iframe name="gas-hidden-iframe" id="gas-hidden-iframe" class="hidden"></iframe>
@@ -880,7 +850,41 @@
                                   method="POST"
                                   target="gas-hidden-iframe"
                                   class="mt-4 space-y-3.5">
-                                <input type="hidden" name="targetItem" id="lottery-hidden-target" value="AMABIE-CHAN #1 — OG First Edition">
+                                <input type="hidden" name="targetItem" id="lottery-hidden-target" value="YOGEN-CHAN — Green Holiday / AMABIE-CHAN — Red Holiday">
+
+                                <!-- 希望アイテム選択チェックボックス（2種） -->
+                                <div>
+                                    <label class="block font-mono text-xs text-zinc-400 uppercase mb-1.5">希望アイテム / DESIRED ITEM <span class="text-accent">*</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/10 hover:border-emerald-500/60 cursor-pointer transition-colors">
+                                            <input type="checkbox" name="desiredItems" value="YOGEN-CHAN — Green Holiday" checked
+                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/20 bg-obsidian text-emerald-500 focus:ring-emerald-500">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                                                    <span class="font-mono text-xs font-bold text-white truncate">緑のヨゲンちゃん</span>
+                                                </div>
+                                                <p class="font-mono text-[10px] text-zinc-400 truncate">YOGEN-CHAN Green Holiday</p>
+                                            </div>
+                                        </label>
+
+                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/10 hover:border-red-500/60 cursor-pointer transition-colors">
+                                            <input type="checkbox" name="desiredItems" value="AMABIE-CHAN — Red Holiday" checked
+                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/20 bg-obsidian text-red-500 focus:ring-red-500">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span>
+                                                    <span class="font-mono text-xs font-bold text-white truncate">赤のアマビエちゃん</span>
+                                                </div>
+                                                <p class="font-mono text-[10px] text-zinc-400 truncate">AMABIE-CHAN Red Holiday</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <p id="desired-item-error" class="hidden font-mono text-[11px] text-red-400 mt-1.5">
+                                        ※ 少なくとも1つの希望アイテムを選択してください。
+                                    </p>
+                                </div>
+
                                 <div>
                                     <label class="block font-mono text-xs text-zinc-400 uppercase mb-1">お名前 / FULL NAME <span class="text-accent">*</span></label>
                                     <input type="text" name="name" required placeholder="山田 太郎 / Taro Yamada"
@@ -994,12 +998,13 @@
          * 抽選エントリー締切日時設定（日本時間 JST）
          */
         const LOTTERY_START_DATE = "2026.12.13";
-        const LOTTERY_DEADLINE   = "2026-12-14T23:59:59+09:00";
+        const LOTTERY_DEADLINE   = "2026-12-17T23:59:59+09:00";
 
         function isLotteryExpired() {
             return Date.now() >= new Date(LOTTERY_DEADLINE).getTime();
         }
 
+        // Google Apps Script ウェブアプリURL
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_lw_OcdVwIJ_GIuio6qtY5IG8T6wPxhzi2J5gklwI704kIj6X6EYaY2pTAIORCcCg/exec";
 
         // ヒーロー背景スライドショー画像リスト
@@ -1007,13 +1012,36 @@
             "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-702x993_v-fs_webp_04845ca8-8e9c-4b6c-bd30-a17b835667e2.png"
         ];
 
-        // アマビエちゃん ＆ ヨゲンちゃん アーカイブデータ
+        // エントリーフォーム用サムネイルスライドショー設定画像リスト（画像の実色とビーム同系色を一致）
+        const lotteryThumbSlides = [
+            {
+                url: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg",
+                badge: "AMABIE-CHAN #01",
+                beamBase: "rgba(34, 197, 94, 0.25)",
+                beamMain: "#22C55E",
+                beamGlow: "#86EFAC",
+                cardShadow: "0 15px 45px rgba(34, 197, 94, 0.18)",
+                cardBorder: "rgba(34, 197, 94, 0.35)",
+                glowBg: "rgba(34, 197, 94, 0.18)"
+            },
+            {
+                url: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg",
+                badge: "YOGEN-CHAN #01",
+                beamBase: "rgba(239, 68, 68, 0.25)",
+                beamMain: "#EF4444",
+                beamGlow: "#FCA5A5",
+                cardShadow: "0 15px 45px rgba(239, 68, 68, 0.18)",
+                cardBorder: "rgba(239, 68, 68, 0.35)",
+                glowBg: "rgba(239, 68, 68, 0.18)"
+            }
+        ];
+
+        // アーカイブデータ（全4エディション：#01〜#04）
         const sofviArchive = [
-            { id: 1, displayNo: "01", char: "AMABIE-CHAN", color: "OG First Edition", category: "Collectable", edition: "50 PCS", colors: ["#1B263B", "#C84B28", "#D9A05B", "#F4F4F5"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "記念すべきファーストリリースモデル。アマビエちゃんの魅力を凝縮したオリジナルカラー。" },
-            { id: 2, displayNo: "02", char: "AMABIE-CHAN", color: "Pearl Milk", category: "Limited", edition: "30 PCS", colors: ["#E5E0D8", "#9EB3B8", "#8C7A6B", "#D8CFC4"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "パールホワイトのボディに淡いアイスブルーを加えた限定エディション。" },
-            { id: 3, displayNo: "03", char: "AMABIE-CHAN", color: "Sakura Edition", category: "Limited", edition: "30 PCS", colors: ["#F4ACB7", "#8ED1FC", "#9E192D", "#8D6E63"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_13ffff67-380f-44d4-8aba-c82f245175cf.jpg", desc: "桜ピンクのボディに鮮やかな彩色を施した限定モデル。" },
-            { id: 4, displayNo: "04", char: "YOGEN-CHAN", color: "OG First Edition", category: "Limited", edition: "30 PCS", colors: ["#E83929", "#18181B", "#FFFFFF", "#F7931A"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-1200x1350_v-fms_webp_b45100d4-6b98-427f-93dd-83b58d50ed6b.jpg", desc: "ヨゲンちゃんの記念すべきファーストエディション。" },
-            { id: 5, comingSoon: true, displayNo: "05", char: "YOGEN-CHAN", color: "Secret Edition", category: "Limited", edition: "30 PCS", colors: ["#E83929", "#18181B", "#FFFFFF", "#F7931A"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-1200x1350_v-fms_webp_b45100d4-6b98-427f-93dd-83b58d50ed6b.jpg", desc: "ヨゲンちゃんの次期リリースモデル。" }
+            { id: 1, displayNo: "01", char: "YOGEN-CHAN", color: "Green Holiday", category: "Collectable", edition: "10 PCS", colors: ["#0EA5E9", "#F43F5E", "#FDE047", "#F8FAFC"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "2027 限定クリスマスカラー!! " },
+            { id: 2, displayNo: "01", char: "AMABIE-CHAN", color: "Red Holiday", category: "Collectable", edition: "10 PCS", colors: ["#1E293B", "#0EA5E9", "#EAB308", "#F8FAFC"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "2027 限定クリスマスカラー!!" },
+            { id: 3, comingSoon: true, displayNo: "02", char: "AMABIE-CHAN", color: "Sakura Pearl", category: "Limited", edition: "30 PCS", colors: ["#F4ACB7", "#0EA5E9", "#FFFFFF", "#FDE047"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "パール塗装を施した限定エディション。" },
+            { id: 4, comingSoon: true, displayNo: "02", char: "YOGEN-CHAN", color: "Midnight Blue", category: "Limited", edition: "30 PCS", colors: ["#0F172A", "#38BDF8", "#FACC15", "#E2E8F0"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "夜空をイメージした深みのあるブルー塗装の限定エディション。" }
         ];
 
         const visibleSofviArchive = sofviArchive.filter(item => !item.hidden);
@@ -1023,7 +1051,7 @@
         function initHeroSlideshow() {
             const slideA = document.getElementById('hero-slide-a');
             const slideB = document.getElementById('hero-slide-b');
-            if (!slideA || !slideB) return;
+            if (!slideA || !slideB || heroSlides.length <= 1) return;
 
             let idx = 0;
             let showingA = true;
@@ -1047,7 +1075,71 @@
             }, 3500);
         }
 
-        // 流れるトップビュー・マーキー生成（黒系テーマ）
+        // エントリーフォームサムネイル自動スライドショー＆外周ビーム色連動初期化
+        function initLotteryThumbSlideshow() {
+            const slideA = document.getElementById('news-lottery-slide-a');
+            const slideB = document.getElementById('news-lottery-slide-b');
+            const badgeEl = document.getElementById('news-lottery-slide-badge');
+            const dot0 = document.getElementById('news-lottery-dot-0');
+            const dot1 = document.getElementById('news-lottery-dot-1');
+            const cardEl = document.getElementById('news-lottery-card');
+            const ambientGlowEl = document.getElementById('news-lottery-ambient-glow');
+            if (!slideA || !slideB || lotteryThumbSlides.length === 0) return;
+
+            const applySlideBeamTheme = (slide) => {
+                if (cardEl && slide.beamMain) {
+                    cardEl.style.setProperty('--beam-base', slide.beamBase);
+                    cardEl.style.setProperty('--beam-main', slide.beamMain);
+                    cardEl.style.setProperty('--beam-glow', slide.beamGlow);
+                    cardEl.style.boxShadow = slide.cardShadow;
+                    cardEl.style.borderColor = slide.cardBorder;
+                }
+                if (ambientGlowEl && slide.glowBg) {
+                    ambientGlowEl.style.backgroundColor = slide.glowBg;
+                }
+            };
+
+            let idx = 0;
+            let showingA = true;
+            applySlideBeamTheme(lotteryThumbSlides[0]);
+            if (dot0 && dot1) {
+                dot0.style.backgroundColor = lotteryThumbSlides[0].beamMain;
+                dot1.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+            }
+
+            if (lotteryThumbSlides.length <= 1) return;
+
+            setInterval(() => {
+                idx = (idx + 1) % lotteryThumbSlides.length;
+                const nextSlide = lotteryThumbSlides[idx];
+
+                if (showingA) {
+                    slideB.src = nextSlide.url;
+                    slideB.classList.remove('opacity-0');
+                    slideB.classList.add('opacity-100');
+                    slideA.classList.remove('opacity-100');
+                    slideA.classList.add('opacity-0');
+                } else {
+                    slideA.src = nextSlide.url;
+                    slideA.classList.remove('opacity-0');
+                    slideA.classList.add('opacity-100');
+                    slideB.classList.remove('opacity-100');
+                    slideB.classList.add('opacity-0');
+                }
+
+                applySlideBeamTheme(nextSlide);
+
+                if (badgeEl) badgeEl.textContent = nextSlide.badge;
+                if (dot0 && dot1) {
+                    dot0.style.backgroundColor = idx === 0 ? nextSlide.beamMain : 'rgba(255, 255, 255, 0.3)';
+                    dot1.style.backgroundColor = idx === 1 ? nextSlide.beamMain : 'rgba(255, 255, 255, 0.3)';
+                }
+
+                showingA = !showingA;
+            }, 3200);
+        }
+
+        // 流れるトップビュー・マーキー生成
         function initMarquee() {
             const row1 = document.getElementById('marquee-row-1');
             const row2 = document.getElementById('marquee-row-2');
@@ -1329,7 +1421,7 @@
             document.getElementById('lottery-item-badge').textContent = `${item.char} #${item.id}`;
             document.getElementById('lottery-item-limit').textContent = limitText || `LIMITED ${item.edition}`;
             document.getElementById('lottery-item-name').textContent = `${item.char} #${item.id} — ${item.color}`;
-            document.getElementById('lottery-item-price').textContent = `PRICE: ${price || '¥18,000 (+TAX)'}`;
+            document.getElementById('lottery-item-price').textContent = `PRICE: ${price || '各16,000円（税込）'}`;
             document.getElementById('lottery-hidden-target').value = `${item.char} #${item.id} — ${item.color}`;
 
             lotteryGalleryImages = [
@@ -1522,6 +1614,7 @@
         // DOM初期化＆イベント登録
         window.addEventListener('DOMContentLoaded', () => {
             initHeroSlideshow();
+            initLotteryThumbSlideshow();
             initMarquee();
             renderCatalog('all');
             initChillBGM();
@@ -1632,11 +1725,37 @@
 
             const lotteryForm = document.getElementById('lottery-entry-form');
             if (lotteryForm) {
+                const desiredCheckboxes = lotteryForm.querySelectorAll('.desired-item-checkbox');
+                const desiredErrorEl = document.getElementById('desired-item-error');
+                const hiddenTargetEl = document.getElementById('lottery-hidden-target');
+
+                const syncDesiredItems = () => {
+                    const selected = Array.from(desiredCheckboxes)
+                        .filter(cb => cb.checked)
+                        .map(cb => cb.value);
+                    if (hiddenTargetEl) {
+                        hiddenTargetEl.value = selected.join(' / ');
+                    }
+                    if (desiredErrorEl && selected.length > 0) {
+                        desiredErrorEl.classList.add('hidden');
+                    }
+                    return selected;
+                };
+
+                desiredCheckboxes.forEach(cb => cb.addEventListener('change', syncDesiredItems));
+
                 lotteryForm.addEventListener('submit', (e) => {
                     if (isLotteryExpired()) {
                         e.preventDefault();
                         document.getElementById('lottery-form-view').classList.add('hidden');
                         document.getElementById('lottery-closed-view').classList.remove('hidden');
+                        return;
+                    }
+
+                    const selectedItems = syncDesiredItems();
+                    if (selectedItems.length === 0) {
+                        e.preventDefault();
+                        if (desiredErrorEl) desiredErrorEl.classList.remove('hidden');
                         return;
                     }
 
@@ -1654,6 +1773,7 @@
                         document.getElementById('lottery-form-view').classList.add('hidden');
                         document.getElementById('lottery-success-view').classList.remove('hidden');
                         lotteryForm.reset();
+                        syncDesiredItems();
                         if (submitBtn) {
                             submitBtn.disabled = false;
                             submitBtn.textContent = "エントリーを送信する / SUBMIT ENTRY";
