@@ -275,30 +275,30 @@
 
     <!-- ヒーロー & トップビュー（流れるアーカイブ） -->
     <section id="top-showcase" class="relative pt-24 sm:pt-32 pb-8 sm:pb-10 overflow-hidden border-b border-white/[0.06]">
-        <!-- 背景レトロTV静止画スライドショー -->
-        <div id="hero-slideshow-wrapper" class="absolute inset-x-0 top-14 sm:top-16 flex justify-center px-3 sm:px-6 pointer-events-none select-none" oncontextmenu="return false;">
-            <div class="relative w-full max-w-[920px] aspect-[4/3] rounded-[2rem] sm:rounded-[2.75rem] overflow-hidden bg-[#060606] border border-white/[0.08] shadow-[0_0_90px_rgba(0,0,0,0.95)]">
+        <!-- 背景レトロTV静止画スライドショー（ワイド全幅表示） -->
+        <div id="hero-slideshow-wrapper" class="absolute inset-0 pointer-events-none select-none overflow-hidden" oncontextmenu="return false;">
+            <div class="relative w-full h-full bg-[#060606]">
                 <div class="crt-flicker absolute inset-0">
                     <img id="hero-slide-a"
-                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-702x993_v-fs_webp_04845ca8-8e9c-4b6c-bd30-a17b835667e2.png"
+                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_96b931ae-64a0-4129-9445-3d5761a34c83.jpg"
                          alt=""
                          draggable="false"
-                         class="absolute inset-0 w-full h-full object-contain opacity-80 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-55 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
                     <img id="hero-slide-b"
                          src=""
                          alt=""
                          draggable="false"
-                         class="absolute inset-0 w-full h-full object-contain opacity-0 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-0 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
                 </div>
 
                 <!-- 走査線 -->
-                <div class="crt-scanlines absolute inset-0 z-[1] opacity-70 pointer-events-none"></div>
+                <div class="crt-scanlines absolute inset-0 z-[1] opacity-65 pointer-events-none"></div>
                 <div class="absolute inset-0 z-[2] pointer-events-none"></div>
 
-                <!-- ブラウン管エッジのビネット＆周囲への滑らかなフェードアウト -->
-                <div class="absolute inset-0 z-[3] bg-[radial-gradient(circle_at_center,rgba(6,6,6,0.05)_40%,rgba(6,6,6,0.75)_88%,#060606_100%)] pointer-events-none"></div>
-                <div class="absolute inset-x-0 top-0 h-16 z-[3] bg-gradient-to-b from-[#060606] to-transparent pointer-events-none"></div>
-                <div class="absolute inset-x-0 bottom-0 h-28 z-[3] bg-gradient-to-t from-[#060606] via-[#060606]/80 to-transparent pointer-events-none"></div>
+                <!-- 周囲のビネット＆上下の滑らかなフェードアウト -->
+                <div class="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,rgba(6,6,6,0.18)_20%,rgba(6,6,6,0.78)_80%,#060606_100%)] pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-0 h-24 z-[3] bg-gradient-to-b from-[#060606] to-transparent pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 h-32 z-[3] bg-gradient-to-t from-[#060606] via-[#060606]/85 to-transparent pointer-events-none"></div>
             </div>
         </div>
 
@@ -416,7 +416,7 @@
                         </div>
 
                         <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-snug mb-2.5">
-                            赤のアマビエちゃん&amp;緑のヨゲンちゃん 抽選エントリー開始
+                            緑のアマビエちゃん&amp;赤のヨゲンちゃん 抽選エントリー開始
                         </h3>
 
                         <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">
@@ -604,22 +604,22 @@
         </button>
 
         <div id="lottery-backdrop" class="min-h-full flex items-center justify-center p-4 py-16 sm:p-8">
-            <div class="relative w-full max-w-4xl bg-surface border-2 border-white/60 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.12)]">
+            <div class="relative w-full max-w-6xl bg-surface border-2 border-white/60 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.12)]">
                 <!-- フォーム入力画面 -->
-                <div id="lottery-form-view" class="grid grid-cols-1 md:grid-cols-12">
+                <div id="lottery-form-view" class="grid grid-cols-1 lg:grid-cols-12">
                     <!-- 左側：対象ソフビ画像スライダー＆注意事項＆スペックプレビュー -->
-                    <div class="md:col-span-5 bg-[#090707] relative flex flex-col justify-between p-6 sm:p-8 border-b md:border-b-0 md:border-r border-white/25">
+                    <div class="lg:col-span-6 bg-[#090707] relative flex flex-col justify-between p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/25">
                         <!-- ギャラリー切り替えエリア -->
-                        <div class="relative my-2 sm:my-4 flex items-center justify-center aspect-square group">
+                        <div class="relative my-2 sm:my-4 flex items-center justify-center min-h-[340px] sm:min-h-[460px] lg:min-h-[540px] group">
                             <img id="lottery-item-img" 
                                  src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg" 
                                  alt="Lottery Target Sofvi" 
                                  draggable="false"
-                                 class="w-full h-full max-h-[250px] sm:max-h-[280px] object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.9)] transition-all duration-300">
+                                 class="w-full h-full max-h-[300px] sm:max-h-[360px] object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.9)] transition-all duration-300">
                             <div id="lottery-img-shield" class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
 
                             <!-- 3枚目：注意事項テキストビュー -->
-                            <div id="lottery-notes-slide" class="hidden absolute inset-0 z-[2] bg-charcoal/95 border border-white/10 rounded-2xl p-4 sm:p-5 overflow-y-auto text-left text-[11px] sm:text-xs text-zinc-300 leading-relaxed space-y-3.5">
+                            <div id="lottery-notes-slide" class="hidden absolute inset-0 z-[2] bg-charcoal/95 border border-white/15 rounded-2xl p-5 sm:p-7 overflow-y-auto text-left text-xs sm:text-sm text-zinc-200 leading-relaxed space-y-4">
                                 <!-- 言語切り替えタブ -->
                                 <div class="sticky top-0 z-10 flex items-center gap-1.5 bg-charcoal/95 backdrop-blur-md pb-2.5 mb-2 border-b border-white/10">
                                     <button type="button" onclick="switchNotesLang('ja')" id="notes-lang-btn-ja"
@@ -800,7 +800,7 @@
                     </div>
 
                     <!-- 右側：エントリーフォーム -->
-                    <div class="md:col-span-7 overflow-hidden">
+                    <div class="lg:col-span-6 overflow-hidden">
                         <div class="p-6 sm:p-8 pb-4 sm:pb-5 border-b border-white/[0.08]">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/40 text-sky-200 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-2">
                                 OFFICIAL LOTTERY ENTRY
@@ -828,27 +828,27 @@
                                     <label class="block font-mono text-xs text-zinc-300 uppercase mb-1.5">希望アイテム / DESIRED ITEM <span class="text-accent">*</span></label>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
-                                            <input type="checkbox" name="desiredItems" value="YOGEN-CHAN — Green Holiday" checked
+                                            <input type="checkbox" name="desiredItems" value="AMABIE-CHAN — Green Holiday" checked
                                                    class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-emerald-500 focus:ring-emerald-500">
                                             <div class="min-w-0">
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
-                                                    <span class="font-mono text-xs font-bold text-white truncate">緑のヨゲンちゃん</span>
+                                                    <span class="font-mono text-xs font-bold text-white truncate">緑のアマビエちゃん</span>
                                                 </div>
-                                                <p class="font-mono text-[10px] text-zinc-400 truncate">YOGEN-CHAN Green Holiday</p>
+                                                <p class="font-mono text-[10px] text-zinc-400 truncate">AMABIE-CHAN Green Holiday</p>
                                                 <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
                                             </div>
                                         </label>
 
                                         <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
-                                            <input type="checkbox" name="desiredItems" value="AMABIE-CHAN — Red Holiday" checked
+                                            <input type="checkbox" name="desiredItems" value="YOGEN-CHAN — Red Holiday" checked
                                                    class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-red-500 focus:ring-red-500">
                                             <div class="min-w-0">
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span>
-                                                    <span class="font-mono text-xs font-bold text-white truncate">赤のアマビエちゃん</span>
+                                                    <span class="font-mono text-xs font-bold text-white truncate">赤のヨゲンちゃん</span>
                                                 </div>
-                                                <p class="font-mono text-[10px] text-zinc-400 truncate">AMABIE-CHAN Red Holiday</p>
+                                                <p class="font-mono text-[10px] text-zinc-400 truncate">YOGEN-CHAN Red Holiday</p>
                                                 <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
                                             </div>
                                         </label>
@@ -903,13 +903,13 @@
 
                                 <div>
                                     <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">X (Twitter) ID <span class="text-accent">*</span></label>
-                                    <input type="text" name="twitter" required placeholder="@p9toys"
+                                    <input type="text" name="twitter" required placeholder="@から始まるID"
                                            class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
                                 <div>
                                     <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">Instagram ID <span class="text-accent">*</span></label>
-                                    <input type="text" name="instagram" required placeholder="@p9toys"
+                                    <input type="text" name="instagram" required placeholder="@から始まるID"
                                            class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
                                 </div>
 
@@ -987,7 +987,7 @@
 
         // ヒーロー背景スライドショー画像リスト
         const heroSlides = [
-            "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-702x993_v-fs_webp_04845ca8-8e9c-4b6c-bd30-a17b835667e2.png"
+            "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_96b931ae-64a0-4129-9445-3d5761a34c83.jpg"
         ];
 
         // エントリーフォーム用サムネイルスライドショー設定画像リスト（画像の実色とビーム同系色を一致）
@@ -1016,10 +1016,10 @@
 
         // アーカイブデータ（全4エディション：#01〜#04）
         const sofviArchive = [
-            { id: 1, displayNo: "01", char: "YOGEN-CHAN", color: "Green Holiday", category: "Collectable", edition: "10 PCS", colors: ["#0EA5E9", "#F43F5E", "#FDE047", "#F8FAFC"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "2027 限定クリスマスカラー!! " },
-            { id: 2, displayNo: "01", char: "AMABIE-CHAN", color: "Red Holiday", category: "Collectable", edition: "10 PCS", colors: ["#1E293B", "#0EA5E9", "#EAB308", "#F8FAFC"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "2027 限定クリスマスカラー!!" },
-            { id: 3, comingSoon: true, displayNo: "02", char: "AMABIE-CHAN", color: "Sakura Pearl", category: "Limited", edition: "30 PCS", colors: ["#F4ACB7", "#0EA5E9", "#FFFFFF", "#FDE047"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "パール塗装を施した限定エディション。" },
-            { id: 4, comingSoon: true, displayNo: "02", char: "YOGEN-CHAN", color: "Midnight Blue", category: "Limited", edition: "30 PCS", colors: ["#0F172A", "#38BDF8", "#FACC15", "#E2E8F0"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "夜空をイメージした深みのあるブルー塗装の限定エディション。" }
+            { id: 1, displayNo: "01", char: "AMABIE-CHAN", color: "Green Holiday", category: "Collectable", edition: "10 PCS", colors: ["rgba(22, 163, 74, 0.72)", "#CBD5E1", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "2027 限定クリスマスカラー!! " },
+            { id: 2, displayNo: "01", char: "YOGEN-CHAN", color: "Red Holiday", category: "Collectable", edition: "10 PCS", colors: ["rgba(225, 29, 72, 0.72)", "#FACC15", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "2027 限定クリスマスカラー!!" },
+            { id: 3, comingSoon: true, displayNo: "02", char: "AMABIE-CHAN", color: "Sakura Pearl", category: "Limited", edition: "30 PCS", colors: ["#F472B6", "#FB7185", "#FFF1F2", "#FDE047"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "パール塗装を施した限定エディション。" },
+            { id: 4, comingSoon: true, displayNo: "02", char: "YOGEN-CHAN", color: "Midnight Blue", category: "Limited", edition: "30 PCS", colors: ["#0F172A", "#0284C7", "#38BDF8", "#FACC15"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "夜空をイメージした深みのあるブルー塗装の限定エディション。" }
         ];
 
         const visibleSofviArchive = sofviArchive.filter(item => !item.hidden);
@@ -1039,14 +1039,14 @@
                 if (showingA) {
                     slideB.src = heroSlides[idx];
                     slideB.classList.remove('opacity-0');
-                    slideB.classList.add('opacity-80');
-                    slideA.classList.remove('opacity-80');
+                    slideB.classList.add('opacity-55');
+                    slideA.classList.remove('opacity-55');
                     slideA.classList.add('opacity-0');
                 } else {
                     slideA.src = heroSlides[idx];
                     slideA.classList.remove('opacity-0');
-                    slideA.classList.add('opacity-80');
-                    slideB.classList.remove('opacity-80');
+                    slideA.classList.add('opacity-55');
+                    slideB.classList.remove('opacity-55');
                     slideB.classList.add('opacity-0');
                 }
                 showingA = !showingA;
@@ -1290,12 +1290,19 @@
             catEl.className = `font-semibold uppercase ${item.category === 'Limited' ? 'text-accent' : 'text-zinc-200'}`;
 
             const swatchesEl = document.getElementById('modal-swatches');
-            swatchesEl.innerHTML = item.colors.map(c => `
+            swatchesEl.innerHTML = item.colors.map(c => {
+                let label = c;
+                if (c === 'rgba(255, 255, 255, 0.25)') label = 'CLEAR';
+                else if (c === 'rgba(22, 163, 74, 0.72)') label = 'CLEAR GREEN';
+                else if (c === 'rgba(225, 29, 72, 0.72)') label = 'CLEAR RED';
+                else if (c === '#CBD5E1') label = 'SILVER';
+                return `
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[10px] text-zinc-300">
-                    <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span>
-                    ${c}
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background-color:${c}"></span>
+                    ${label}
                 </span>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function closeModal() {
