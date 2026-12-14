@@ -817,7 +817,7 @@
                             <iframe name="gas-hidden-iframe" id="gas-hidden-iframe" class="hidden"></iframe>
 
                             <form id="lottery-entry-form" 
-                                  action="https://script.google.com/macros/s/AKfycbz_lw_OcdVwIJ_GIuio6qtY5IG8T6wPxhzi2J5gklwI704kIj6X6EYaY2pTAIORCcCg/exec"
+                                  action="https://script.google.com/macros/s/AKfycbzDWMObB1VLorTMiRQ68P3MsVbWjoNutmEUVfrIiFN29Ux2m2xKIrZ2wYOcbwa79NaN/exec"
                                   method="POST"
                                   target="gas-hidden-iframe"
                                   class="mt-4 space-y-3.5">
@@ -983,7 +983,7 @@
         }
 
         // Google Apps Script ウェブアプリURL
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_lw_OcdVwIJ_GIuio6qtY5IG8T6wPxhzi2J5gklwI704kIj6X6EYaY2pTAIORCcCg/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDWMObB1VLorTMiRQ68P3MsVbWjoNutmEUVfrIiFN29Ux2m2xKIrZ2wYOcbwa79NaN/exec";
 
         // ヒーロー背景スライドショー画像リスト
         const heroSlides = [
@@ -1396,7 +1396,9 @@
             const successView = document.getElementById('lottery-success-view');
             const closedView = document.getElementById('lottery-closed-view');
 
-            document.getElementById('lottery-hidden-target').value = `${item.char} #${item.id} — ${item.color}`;
+            const checkedBoxes = document.querySelectorAll('#lottery-entry-form .desired-item-checkbox:checked');
+            const selectedNames = Array.from(checkedBoxes).map(cb => cb.value).join(' / ');
+            document.getElementById('lottery-hidden-target').value = selectedNames || `${item.char} #${item.id} — ${item.color}`;
 
             lotteryGalleryImages = [
                 { type: "image", label: "01", url: item.img },
