@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="ja" class="dark scroll-smooth">
+<html lang="ja" class="dark scroll-smooth" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AMABIE-CHAN & YOGEN-CHAN | Official Sofvi Archive</title>
+    <!-- OGP / X (Twitter) Card Settings -->
+    <meta name="description" content="いつでもどこでも持ち運べるミニミニパワースポットソフビシリーズ!! 公式デジタルアーカイブ">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yogebie.p9toys.com/">
+    <meta property="og:site_name" content="AMABIE-CHAN & YOGEN-CHAN Official Sofvi Archive">
+    <meta property="og:title" content="AMABIE-CHAN & YOGEN-CHAN | Official Sofvi Archive">
+    <meta property="og:description" content="いつでもどこでも持ち運べるミニミニパワースポットソフビシリーズ!! 公式デジタルアーカイブ">
+    <meta property="og:image" content="https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_01.jpg?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@p9toys">
+    <meta name="twitter:title" content="AMABIE-CHAN & YOGEN-CHAN | Official Sofvi Archive">
+    <meta name="twitter:description" content="いつでもどこでも持ち運べるミニミニパワースポットソフビシリーズ!! 公式デジタルアーカイブ">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_01.jpg?v=2">
     <!-- Google Fonts: JetBrains Mono & Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,344 +181,577 @@
             0%, 100% { height: 25%; }
             50% { height: 100%; }
         }
-        /* LOTTERY OPEN 枠をゆっくり一周する光のビームアニメーション（サムネイル色連動対応） */
-        @property --border-angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-        @keyframes borderBeamSpin {
-            0% { --border-angle: 0deg; }
-            100% { --border-angle: 360deg; }
-        }
-        .lottery-glow-card {
-            position: relative;
-            --beam-base: rgba(239, 68, 68, 0.25);
-            --beam-main: #EF4444;
-            --beam-glow: #FCA5A5;
-            transition: box-shadow 1s ease-in-out, border-color 1s ease-in-out;
-        }
-        .lottery-glow-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1.5px;
-            background: conic-gradient(
-                from var(--border-angle),
-                var(--beam-base) 0deg,
-                var(--beam-base) 265deg,
-                var(--beam-main) 315deg,
-                var(--beam-glow) 342deg,
-                #FFFFFF 352deg,
-                var(--beam-main) 360deg
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: 20;
-            animation: borderBeamSpin 6.5s linear infinite;
+        .eq-bar-playing {
+            animation: eqBounce 0.7s ease-in-out infinite;
         }
     </style>
 </head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-accent selection:text-white bg-noise">
 
     <!-- ナビゲーションヘッダー -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-white/[0.06]">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3 sm:gap-5">
-                <a href="#" class="flex items-center group">
-                    <!-- 元のカラーのp9toysロゴ -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-white/[0.06]">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+                <a href="#" onclick="switchMainView('archive'); return true;" class="flex items-center group flex-shrink-0">
                     <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-1024x768_v-fs_webp_8f8309c4-8dda-4838-a69f-5390d806432c.png" 
                          alt="p9toys" 
-                         class="h-7 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                         class="h-6 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                 </a>
 
-                <span class="h-4 w-[1px] bg-white/15"></span>
+                <span class="h-4 w-[1px] bg-white/15 flex-shrink-0"></span>
 
                 <!-- 公式SNSリンク（X / Instagram / BASE: @p9toys） -->
-                <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
                     <a href="https://x.com/p9toys" target="_blank" rel="noopener noreferrer" aria-label="X (@p9toys)" title="X (@p9toys)"
-                       class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center text-zinc-300 hover:text-white transition-all">
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                       class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center text-zinc-300 hover:text-white transition-all">
+                        <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
                         </svg>
                     </a>
                     <a href="https://www.instagram.com/p9toys/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@p9toys)" title="Instagram (@p9toys)"
-                       class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center text-zinc-300 hover:text-white transition-all">
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                       class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center text-zinc-300 hover:text-white transition-all">
+                        <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"></path>
                         </svg>
                     </a>
                     <a href="https://p9toys.theshop.jp/" target="_blank" rel="noopener noreferrer" aria-label="BASE Online Shop (p9toys)" title="BASE Online Shop"
-                       class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center gap-1.5 text-zinc-300 hover:text-white transition-all">
-                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                       class="h-7 sm:h-9 px-2 sm:px-3 rounded-full bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] hover:border-accent/60 flex items-center justify-center gap-1.5 text-zinc-300 hover:text-white transition-all">
+                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                         </svg>
-                        <span class="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">BASE</span>
+                        <span class="hidden sm:inline font-mono text-[11px] font-bold tracking-wider uppercase">BASE</span>
                     </a>
                 </div>
             </div>
 
-            <nav class="flex items-center gap-4 sm:gap-7">
+            <nav class="flex items-center gap-1.5 sm:gap-5 flex-shrink-0">
                 <!-- チルBGM・ローテーションプレーヤー -->
-                <div class="flex items-center gap-1.5 bg-white/[0.04] border border-white/[0.1] rounded-full px-2.5 py-1.5">
-                    <button id="bgm-toggle-btn" class="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors px-1.5" aria-label="Toggle Chill BGM">
+                <div class="flex items-center gap-1 bg-white/[0.04] border border-white/[0.1] rounded-full px-2 py-1 sm:px-2.5 sm:py-1.5">
+                    <button id="bgm-toggle-btn" class="flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors px-1" aria-label="Toggle Chill BGM">
                         <span class="flex items-end gap-[2px] h-3 w-3.5" id="bgm-eq-bars">
                             <span class="w-[2px] h-1 bg-accent rounded-full transition-all" style="animation-delay: 0s"></span>
                             <span class="w-[2px] h-2.5 bg-accent rounded-full transition-all" style="animation-delay: 0.25s"></span>
                             <span class="w-[2px] h-1.5 bg-accent rounded-full transition-all" style="animation-delay: 0.5s"></span>
                             <span class="w-[2px] h-2 bg-accent rounded-full transition-all" style="animation-delay: 0.15s"></span>
                         </span>
-                        <span id="bgm-status-text" class="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase font-semibold">BGM OFF</span>
+                        <span id="bgm-status-text" class="hidden sm:inline font-mono text-[11px] tracking-wider uppercase font-semibold">BGM OFF</span>
                     </button>
-                    <span class="text-white/15 text-xs">|</span>
-                    <button id="bgm-next-btn" class="font-mono text-[10px] text-zinc-400 hover:text-accent transition-colors px-1.5 py-0.5 uppercase tracking-wider" title="Next Chill Track">
-                        NEXT ↻
+                    <span class="text-white/15 text-[10px] sm:text-xs">|</span>
+                    <button id="bgm-next-btn" class="font-mono text-[10px] text-zinc-400 hover:text-accent transition-colors px-1 py-0.5 uppercase tracking-wider" title="Next Chill Track">
+                        <span class="hidden sm:inline">NEXT </span>↻
                     </button>
                 </div>
 
-                <a href="#news-section" class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">News</a>
-                <a href="#top-showcase" class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Showcase</a>
-                <a href="#archive-grid" class="font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Archive <span class="text-accent ml-1">[04]</span></a>
+                <!-- ☀️Whether サイト内切り替えボタン -->
+                <button id="whether-toggle-btn" onclick="toggleWhetherView()"
+                        class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-accent/20 border border-white/[0.12] hover:border-accent/60 font-mono text-[10px] sm:text-xs font-bold tracking-wider text-zinc-100 hover:text-white transition-all whitespace-nowrap">
+                    <span>☀️</span>
+                    <span>Whether</span>
+                </button>
+
+                <a href="#news-section" onclick="switchMainView('archive');" class="hidden md:inline-block font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">News</a>
+                <a href="#top-showcase" onclick="switchMainView('archive');" class="hidden md:inline-block font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Showcase</a>
+                <a href="#archive-grid" onclick="switchMainView('archive');" class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Archive <span class="text-accent ml-1">[03]</span></a>
             </nav>
         </div>
     </header>
 
-    <!-- ヒーロー & トップビュー（流れるアーカイブ） -->
-    <section id="top-showcase" class="relative pt-24 sm:pt-32 pb-8 sm:pb-10 overflow-hidden border-b border-white/[0.06]">
-        <!-- 背景レトロTV静止画スライドショー（ワイド全幅表示） -->
-        <div id="hero-slideshow-wrapper" class="absolute inset-0 pointer-events-none select-none overflow-hidden" oncontextmenu="return false;">
-            <div class="relative w-full h-full bg-[#060606]">
-                <div class="crt-flicker absolute inset-0">
-                    <img id="hero-slide-a"
-                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_96b931ae-64a0-4129-9445-3d5761a34c83.jpg"
-                         alt=""
-                         draggable="false"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-55 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
-                    <img id="hero-slide-b"
-                         src=""
-                         alt=""
-                         draggable="false"
-                         class="absolute inset-0 w-full h-full object-cover object-center opacity-0 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
+    <!-- ☀️Whether 埋め込み表示エリア（ヘッダーを維持したまま切り替え） -->
+    <div id="whether-view-container" class="hidden fixed inset-0 top-16 sm:top-20 z-30 bg-obsidian">
+        <iframe id="whether-iframe" src="" title="Whether App" class="w-full h-full border-0 bg-obsidian"></iframe>
+    </div>
+
+    <!-- 通常メインコンテンツ（Whether表示時は自動で隠れる） -->
+    <div id="main-archive-wrapper">
+        <!-- ヒーロー & トップビュー（流れるアーカイブ） -->
+        <section id="top-showcase" class="relative pt-24 sm:pt-32 pb-8 sm:pb-10 overflow-hidden border-b border-white/[0.06]">
+            <!-- 背景レトロTV静止画スライドショー（ワイド全幅表示） -->
+            <div id="hero-slideshow-wrapper" class="absolute inset-0 pointer-events-none select-none overflow-hidden" oncontextmenu="return false;">
+                <div class="relative w-full h-full bg-[#060606]">
+                    <div class="crt-flicker absolute inset-0">
+                        <img id="hero-slide-a"
+                             src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_96b931ae-64a0-4129-9445-3d5761a34c83.jpg"
+                             alt=""
+                             draggable="false"
+                             class="absolute inset-0 w-full h-full object-cover object-center opacity-55 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
+                        <img id="hero-slide-b"
+                             src=""
+                             alt=""
+                             draggable="false"
+                             class="absolute inset-0 w-full h-full object-cover object-center opacity-0 contrast-110 saturate-95 transition-opacity duration-1000 ease-in-out pointer-events-none select-none">
+                    </div>
+
+                    <!-- 走査線 -->
+                    <div class="crt-scanlines absolute inset-0 z-[1] opacity-65 pointer-events-none"></div>
+                    <div class="absolute inset-0 z-[2] pointer-events-none"></div>
+
+                    <!-- 周囲のビネット＆上下の滑らかなフェードアウト -->
+                    <div class="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,rgba(6,6,6,0.18)_20%,rgba(6,6,6,0.78)_80%,#060606_100%)] pointer-events-none"></div>
+                    <div class="absolute inset-x-0 top-0 h-24 z-[3] bg-gradient-to-b from-[#060606] to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-32 z-[3] bg-gradient-to-t from-[#060606] via-[#060606]/85 to-transparent pointer-events-none"></div>
+                </div>
+            </div>
+
+            <!-- 背景アンビエントグロー -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[800px] h-[300px] sm:h-[400px] bg-accent/10 blur-[140px] rounded-full pointer-events-none animate-pulse-slow z-[2]"></div>
+
+            <!-- タイトル & キャッチコピー -->
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10 text-center mb-12 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/[0.12] mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                    <span class="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-zinc-300">Official Digital Exhibition</span>
+                </div>
+                
+                <!-- メインタイトル（アマビエちゃん ＆ ヨゲンちゃん） -->
+                <div class="flex flex-col items-center justify-center">
+                    <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.28em] text-accent uppercase mb-3">
+                        YOKAI SOFVI ARCHIVE
+                    </span>
+                    <h1 class="font-mono font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] leading-tight">
+                        <span class="inline-block whitespace-nowrap">AMABIE-CHAN <span class="text-accent">&amp;</span></span>
+                        <span class="inline-block whitespace-nowrap">YOGEN-CHAN</span>
+                    </h1>
+                    <p class="font-mono text-sm sm:text-lg font-bold tracking-[0.18em] text-zinc-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] mt-2">
+                        アマビエちゃん ＆ ヨゲンちゃん
+                    </p>
                 </div>
 
-                <!-- 走査線 -->
-                <div class="crt-scanlines absolute inset-0 z-[1] opacity-65 pointer-events-none"></div>
-                <div class="absolute inset-0 z-[2] pointer-events-none"></div>
-
-                <!-- 周囲のビネット＆上下の滑らかなフェードアウト -->
-                <div class="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,rgba(6,6,6,0.18)_20%,rgba(6,6,6,0.78)_80%,#060606_100%)] pointer-events-none"></div>
-                <div class="absolute inset-x-0 top-0 h-24 z-[3] bg-gradient-to-b from-[#060606] to-transparent pointer-events-none"></div>
-                <div class="absolute inset-x-0 bottom-0 h-32 z-[3] bg-gradient-to-t from-[#060606] via-[#060606]/85 to-transparent pointer-events-none"></div>
-            </div>
-        </div>
-
-        <!-- 背景アンビエントグロー -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[800px] h-[300px] sm:h-[400px] bg-accent/10 blur-[140px] rounded-full pointer-events-none animate-pulse-slow z-[2]"></div>
-
-        <!-- タイトル & キャッチコピー -->
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10 text-center mb-12 sm:mb-16">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/[0.12] mb-8">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-                <span class="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-zinc-300">Official Digital Exhibition</span>
-            </div>
-            
-            <!-- メインタイトル（アマビエちゃん ＆ ヨゲンちゃん） -->
-            <div class="flex flex-col items-center justify-center">
-                <span class="font-mono text-xs sm:text-sm font-bold tracking-[0.28em] text-accent uppercase mb-3">
-                    YOKAI SOFVI ARCHIVE
-                </span>
-                <h1 class="font-mono font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] leading-tight">
-                    <span class="inline-block whitespace-nowrap">AMABIE-CHAN <span class="text-accent">&amp;</span></span>
-                    <span class="inline-block whitespace-nowrap">YOGEN-CHAN</span>
-                </h1>
-                <p class="font-mono text-sm sm:text-lg font-bold tracking-[0.18em] text-zinc-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] mt-2">
-                    アマビエちゃん ＆ ヨゲンちゃん
+                <p class="font-mono font-bold text-base sm:text-2xl md:text-3xl tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-zinc-200 via-white to-zinc-300 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] mt-8 sm:mt-10 mb-10 sm:mb-14">
+                    “いつでもどこでも持ち運べるミニミニパワースポットソフビシリーズ!!”
                 </p>
             </div>
 
-            <p class="font-mono font-bold text-base sm:text-2xl md:text-3xl tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-zinc-200 via-white to-zinc-300 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] mt-8 sm:mt-10 mb-10 sm:mb-14">
-                “いつでもどこでも持ち運べるミニミニパワースポットソフビシリーズ!!”
-            </p>
-        </div>
-
-        <!-- 流れるトップビュー・アーカイブショーケース（2段シームレスストリーム） -->
-        <div class="marquee-wrapper relative z-10 w-full fade-edges space-y-4 sm:space-y-6 select-none mt-4 sm:mt-6">
-            <div class="flex w-max animate-marquee-left gap-4 sm:gap-6" id="marquee-row-1"></div>
-            <div class="flex w-max animate-marquee-right gap-4 sm:gap-6" id="marquee-row-2"></div>
-        </div>
-
-        <!-- スクロール誘導インジケーター -->
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-6 sm:mt-8 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-zinc-200 font-mono text-xs drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-            <div class="flex items-center gap-3 bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
-                <span class="w-6 h-[1px] bg-accent"></span>
-                <span class="text-zinc-300">CHARACTER: <strong class="text-white font-semibold">AMABIE-CHAN &amp; YOGEN-CHAN</strong></span>
+            <!-- 流れるトップビュー・アーカイブショーケース（2段シームレスストリーム） -->
+            <div class="marquee-wrapper relative z-10 w-full fade-edges space-y-4 sm:space-y-6 select-none mt-4 sm:mt-6">
+                <div class="flex w-max animate-marquee-left gap-4 sm:gap-6" id="marquee-row-1"></div>
+                <div class="flex w-max animate-marquee-right gap-4 sm:gap-6" id="marquee-row-2"></div>
             </div>
-            <a href="#archive-grid" class="group flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md px-5 py-2 rounded-full border border-white/[0.15] hover:border-accent/60 text-white transition-all shadow-lg">
-                <span class="tracking-widest uppercase font-semibold">Explore All Editions</span>
-                <svg class="w-4 h-4 text-accent transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-            </a>
-            <div class="hidden sm:flex items-center gap-3 bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
-                <span class="text-zinc-300">TOTAL ARCHIVES: <strong class="text-white font-semibold">04 EDITIONS</strong></span>
-                <span class="w-6 h-[1px] bg-accent"></span>
-            </div>
-        </div>
-    </section>
 
-    <!-- お知らせ & 新作ドロップ / 抽選エントリー誘導セクション -->
-    <section id="news-section" class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-                <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent mb-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-accent animate-ping"></span>
-                    <span>Latest Updates &amp; Drops</span>
+            <!-- スクロール誘導インジケーター -->
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-6 sm:mt-8 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-zinc-200 font-mono text-xs drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                <div class="flex items-center gap-3 bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
+                    <span class="w-6 h-[1px] bg-accent"></span>
+                    <span class="text-zinc-300">CHARACTER: <strong class="text-white font-semibold">AMABIE-CHAN &amp; YOGEN-CHAN</strong></span>
                 </div>
-                <h2 class="font-mono font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                    NEWS &amp; LOTTERY
-                </h2>
+                <a href="#archive-grid" class="group flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md px-5 py-2 rounded-full border border-white/[0.15] hover:border-accent/60 text-white transition-all shadow-lg">
+                    <span class="tracking-widest uppercase font-semibold">Explore All Editions</span>
+                    <svg class="w-4 h-4 text-accent transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+                <div class="hidden sm:flex items-center gap-3 bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08]">
+                    <span class="text-zinc-300">TOTAL ARCHIVES: <strong class="text-white font-semibold">03 EDITIONS</strong></span>
+                    <span class="w-6 h-[1px] bg-accent"></span>
+                </div>
             </div>
-            <p class="font-mono text-xs text-zinc-400">
-                最新リリース＆抽選情報
-            </p>
-        </div>
+        </section>
 
-        <!-- ニュース＆抽選カードグリッド -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-            <!-- ピックアップ：抽選エントリー誘導カード（横幅いっぱい・自動スライドショー＆ビーム色連動付き） -->
-            <div id="news-lottery-card" class="lottery-glow-card lg:col-span-12 relative rounded-3xl bg-gradient-to-br from-surface via-charcoal to-[#09090B] border border-red-500/30 overflow-hidden shadow-[0_15px_45px_rgba(239,68,68,0.16)] grid grid-cols-1 sm:grid-cols-12">
-                <!-- 背景アクセントグロー（サムネイル色連動） -->
-                <div id="news-lottery-ambient-glow" class="absolute -top-24 -right-24 w-64 h-64 bg-red-500/15 blur-[80px] rounded-full pointer-events-none transition-colors duration-1000"></div>
-
-                <!-- 左側：ピックアップソフビ写真（自動スライドショー対応・サイズ完全統一） -->
-                <div class="sm:col-span-5 relative bg-[#090707] flex items-center justify-center p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08] aspect-square sm:aspect-auto min-h-[260px] sm:min-h-[300px] overflow-hidden">
-                    <img id="news-lottery-slide-a"
-                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg"
-                         alt="YOGEN-CHAN #01"
-                         draggable="false"
-                         class="absolute inset-0 m-auto p-6 w-full h-full max-w-[260px] max-h-[260px] sm:max-w-[280px] sm:max-h-[280px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)] transition-opacity duration-1000 ease-in-out opacity-100">
-                    <img id="news-lottery-slide-b"
-                         src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg"
-                         alt="AMABIE-CHAN #01"
-                         draggable="false"
-                         class="absolute inset-0 m-auto p-6 w-full h-full max-w-[260px] max-h-[260px] sm:max-w-[280px] sm:max-h-[280px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)] transition-opacity duration-1000 ease-in-out opacity-0">
-                    <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                    <span id="news-lottery-slide-badge" class="absolute top-3.5 left-3.5 z-[2] font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-200">
-                        YOGEN-CHAN #01
-                    </span>
-                    <div class="absolute bottom-3.5 right-3.5 z-[2] flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
-                        <span id="news-lottery-dot-0" class="w-1.5 h-1.5 rounded-full bg-emerald-400 transition-all"></span>
-                        <span id="news-lottery-dot-1" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></span>
+        <!-- お知らせ & 新作ドロップ / 抽選エントリー誘導セクション -->
+        <section id="news-section" class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent mb-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-ping"></span>
+                        <span>Latest Updates &amp; Drops</span>
                     </div>
+                    <h2 class="font-mono font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+                        NEWS &amp; LOTTERY
+                    </h2>
                 </div>
+                <p class="font-mono text-xs text-zinc-400">
+                    最新リリース＆抽選情報
+                </p>
+            </div>
 
-                <!-- 右側：詳細テキスト＆エントリーボタン -->
-                <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-3.5">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-white font-mono text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-md">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                LOTTERY OPEN
-                            </span>
-                            <span class="font-mono text-xs text-zinc-400">2026.12.13</span>
-                            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">
-                                LIMITED 10 PCS
+            <!-- ニュース＆抽選カードグリッド -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                <!-- P9TOYS × SKULL CUBE 2027 #1 Yogen-chan No.02 "Mechanical" -->
+                <div class="lg:col-span-12 relative rounded-3xl bg-gradient-to-br from-surface via-charcoal to-[#09090B] border border-accent/40 overflow-hidden shadow-[0_15px_45px_rgba(14,165,233,0.14)] grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 背景アクセントグロー -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-accent/15 blur-[90px] rounded-full pointer-events-none"></div>
+
+                    <!-- 左側：3枚写真 ＋ STORY ＋ NOTES スライダー（サムネイル枠内に全収納） -->
+                    <div class="lg:col-span-6 relative bg-[#090707] flex flex-col justify-between p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                        <div class="relative w-full aspect-square max-h-[420px] mx-auto flex items-center justify-center rounded-2xl overflow-hidden bg-black/50 border border-white/[0.06]">
+                            <!-- 写真スライド（01〜03） -->
+                            <img id="yogen02-main-img"
+                                 src="https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_01.jpg"
+                                 alt="Yogen-chan No.02 Mechanical"
+                                 draggable="false"
+                                 class="w-full h-full object-contain transition-opacity duration-300">
+                            <div id="yogen02-img-shield" class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
+
+                            <!-- 4枚目：STORY テキストビュー（日英繁切り替えタブ付き） -->
+                            <div id="yogen02-story-slide" class="hidden absolute inset-0 z-[2] bg-charcoal/95 p-4 sm:p-6 overflow-y-auto text-left text-xs sm:text-sm text-zinc-200 leading-relaxed space-y-3">
+                                <div class="sticky top-0 z-10 flex items-center gap-1.5 bg-charcoal/95 backdrop-blur-md pb-2.5 border-b border-white/10">
+                                    <button type="button" onclick="switchYogen02StoryLang('ja')" id="yogen02-story-btn-ja"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-accent text-white transition-colors">日本語</button>
+                                    <button type="button" onclick="switchYogen02StoryLang('en')" id="yogen02-story-btn-en"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">ENGLISH</button>
+                                    <button type="button" onclick="switchYogen02StoryLang('zh')" id="yogen02-story-btn-zh"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">繁體中文</button>
+                                </div>
+                                <div id="yogen02-story-ja" class="space-y-2.5">
+                                    <p class="font-mono font-bold text-accent text-xs">クマ菌完全侵食 変異体 No.02〝Mechanical〟</p>
+                                    <p>世界各国で次々と生まれるクマ菌の変異体。今回の変異は今までとは違う。</p>
+                                    <p>なんとヨゲンちゃん自身が「カッコよくなりたい」という意思を持ってちゃんとカッコよくなったという、極めて異例の変異体なのである。</p>
+                                    <p>いつもなら本人の意思と関係なく、かわいい姿になっているのだが、今回はちゃんとイメージどおりに変異したのだ！本人曰く「はんぶんボロットはんぶんヨゲちゃんでかっこよくなる。あと黒でカッコよくなる。」っと言っていたので、正にイメージ通りである。出来れば褒めてあげて欲しい！</p>
+                                    <p>ただし、金属風に変異した事で体が硬くて重くなったらしく、時々「もう戻そうかな…」と弱音を吐いているらしい。</p>
+                                    <p class="font-semibold text-white">果たして世界は彼女達の可愛さに勝つことが出来るのか⁈</p>
+                                </div>
+                                <div id="yogen02-story-en" class="hidden space-y-2.5">
+                                    <p class="font-mono font-bold text-accent text-xs">Fully Infected Bear-Mold Variant No.02 “Mechanical”</p>
+                                    <p>Variants of the bear-mold are emerging one after another all over the world. However, this mutation is different from anything seen before.</p>
+                                    <p>Astonishingly, Yogen-chan herself wished to “become cool,” and actually transformed into a cool form—an extremely rare and unprecedented variant!</p>
+                                    <p>Normally she ends up looking cute regardless of her own will, but this time she mutated exactly as she pictured! According to her, she said, “Half robot, half Yoge-chan to look cool. And black to make it even cooler.” It turned out just as she imagined, so please give her lots of praise if you can!</p>
+                                    <p>However, mutating into a metallic form made her body stiff and heavy, and she occasionally whines, “Maybe I should change back…”</p>
+                                    <p class="font-semibold text-white">Can the world truly overcome their overwhelming cuteness?!</p>
+                                </div>
+                                <div id="yogen02-story-zh" class="hidden space-y-2.5">
+                                    <p class="font-mono font-bold text-accent text-xs">熊菌完全侵蝕 變異體 No.02〝Mechanical〟</p>
+                                    <p>世界各國接連誕生出熊菌的變異體。而這一次的變異，與以往截然不同。</p>
+                                    <p>竟然是預言醬（Yogen-chan）自己抱持著「想要變帥氣」的意志，而且真的成功變帥氣了——這是極為罕見的特殊變異體。</p>
+                                    <p>平時總是與本人的意願無關而變成可愛的模樣，但這次卻完全按照她的想像完成了變異！本人說道：「一半像機器人、一半像預言醬這樣就會變帥氣，再加上黑色就更帥了。」簡直完全符合她的想像，如果可以的話，請務必好好誇獎她喔！</p>
+                                    <p>不過，因為變異成金屬風格讓身體變得又硬又重，據說她偶爾也會洩氣地說著：「要不要乾脆變回去呢…」</p>
+                                    <p class="font-semibold text-white">究竟這個世界，能戰勝她們的可愛嗎⁈</p>
+                                </div>
+                            </div>
+
+                            <!-- 5枚目：NOTES（注意事項）テキストビュー（日英繁切り替えタブ付き） -->
+                            <div id="yogen02-notes-slide" class="hidden absolute inset-0 z-[2] bg-charcoal/95 p-4 sm:p-6 overflow-y-auto text-left text-xs sm:text-sm text-zinc-200 leading-relaxed space-y-3">
+                                <div class="sticky top-0 z-10 flex items-center gap-1.5 bg-charcoal/95 backdrop-blur-md pb-2.5 border-b border-white/10">
+                                    <button type="button" onclick="switchYogen02NotesLang('ja')" id="yogen02-notes-btn-ja"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-accent text-white transition-colors">日本語</button>
+                                    <button type="button" onclick="switchYogen02NotesLang('en')" id="yogen02-notes-btn-en"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">ENGLISH</button>
+                                    <button type="button" onclick="switchYogen02NotesLang('zh')" id="yogen02-notes-btn-zh"
+                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">繁體中文</button>
+                                </div>
+                                <div id="yogen02-notes-ja" class="space-y-3">
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【注意事項】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>・ご希望の方は、必要事項をご記入ください。</li>
+                                            <li>・応募者多数の場合は選考抽選となります。</li>
+                                            <li>・当選者のみご記入いただいたメールアドレスにご連絡いたします。</li>
+                                            <li>・掲載写真は見本です。手作業での塗装のため個体差があります。</li>
+                                            <li>・返品交換はできません。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【抽選期間】</p>
+                                        <p>エントリーフォームをご確認ください。<br><span class="text-zinc-400">※早期終了する可能性がございます。</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【応募条件】</p>
+                                        <p>p9toysのInstagram、Xの両方のアカウントをフォローしていること。</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【結果発表】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>当選者のみにメールにてご連絡いたします。</li>
+                                            <li>諸事情によりご連絡が遅れる場合があります。</li>
+                                            <li>万一キャンセルが出た場合は再抽選いたします。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【お支払いと送料について】</p>
+                                        <ul class="space-y-1.5 text-zinc-300">
+                                            <li>※商品の発送は1月中旬を予定しております。</li>
+                                            <li>※当選連絡後、4日以内にお支払い手続きをお願いいたします。期限内にお支払いが確認できない場合はキャンセル扱いとし、再抽選を行います。</li>
+                                            <li>国内発送はすべて着払いとなります。商品代金とは別に送料が発生いたしますのでご注意ください。</li>
+                                            <li>海外のお客様はEMSでの発送になります。<br>海外からご購入の方へ（For International Customers） 海外在住の方は、商品代金と送料の合計額にPayPal手数料5%を加算した金額でのご請求となります。→Paypalアカウント宛に請求いたします。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【その他】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>キャンセル不可： 商品の性質上、当選後のキャンセル・返品はご遠慮ください</li>
+                                            <li>ドメイン指定について： 迷惑メール設定をされている方は、当方からのメール（p9toys.sofvi@gmail.com）を受信できるよう設定をお願いします。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="yogen02-notes-en" class="hidden space-y-3">
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[IMPORTANT NOTES]</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>• Please fill in all required fields to enter the lottery.</li>
+                                            <li>• If there are many applicants, winners will be selected by lottery.</li>
+                                            <li>• Only winners will be contacted via the email address provided.</li>
+                                            <li>• The photos shown are samples. Each piece is hand-painted, so slight individual variations may occur.</li>
+                                            <li>• No returns or exchanges will be accepted.</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[LOTTERY PERIOD]</p>
+                                        <p>Please check the entry form for the schedule.<br><span class="text-zinc-400">The entry period may close early without prior notice.</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[ENTRY REQUIREMENTS]</p>
+                                        <p>Must be following both p9toys' official Instagram and X (Twitter) accounts.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[WINNER ANNOUNCEMENT]</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>Only selected winners will be notified by email.</li>
+                                            <li>Notification may be delayed due to unforeseen circumstances.</li>
+                                            <li>In the event of a cancellation, a re-lottery will be conducted.</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[PAYMENT &amp; SHIPPING]</p>
+                                        <ul class="space-y-1.5 text-zinc-300">
+                                            <li>Estimated shipping is scheduled around mid-January.</li>
+                                            <li>Please complete payment within 4 days of receiving the winning notification. Failure to pay within the deadline will result in cancellation and a re-lottery.</li>
+                                            <li>Domestic shipping within Japan is Cash on Delivery (COD). Shipping fees are separate from the item price.</li>
+                                            <li>International orders will be shipped via EMS.<br>For International Customers: Customers residing outside Japan will be billed the total of the item price and EMS shipping fee plus a 5% PayPal fee. An invoice will be sent to your PayPal account.</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">[OTHERS]</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>No Cancellations: Due to the nature of the product, cancellations and returns after winning are strictly prohibited.</li>
+                                            <li>Email Settings: Please configure your spam filter to allow emails from (p9toys.sofvi@gmail.com).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="yogen02-notes-zh" class="hidden space-y-3">
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【注意事項】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>・欲參加抽選者，請填寫所有必填項目。</li>
+                                            <li>・若報名人數眾多，將採取嚴格抽選制。</li>
+                                            <li>・僅會透過您填寫的電子郵件聯繫中選者。</li>
+                                            <li>・刊登照片僅供參考。由於作品皆為手工塗裝上色，每件個體皆會有些微差異。</li>
+                                            <li>・恕不接受退貨或換貨。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【抽選期間】</p>
+                                        <p>請確認報名表單上記載之期間。<br><span class="text-zinc-400">※活動有可能提前結束，敬請見諒。</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【報名條件】</p>
+                                        <p>必須同時追蹤 p9toys 的官方 Instagram 與 X（原 Twitter）帳號。</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【結果發表】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>僅會以電子郵件個別通知中選者。</li>
+                                            <li>視情況聯繫時間可能會有所延遲。</li>
+                                            <li>若發生取消訂單之情況，將進行重新抽選。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【付款與運費說明】</p>
+                                        <ul class="space-y-1.5 text-zinc-300">
+                                            <li>※商品預計於 1 月中旬左右寄出。</li>
+                                            <li>※收到中選通知後，請於 4 日內完成付款手續。若逾期未確認到款項，將視為自動放棄並進行重新抽選。</li>
+                                            <li>日本國內寄送一律採用貨到付款（運費到付），運費需另計。</li>
+                                            <li>海外顧客將以 EMS 國際快捷寄送。<br>致海外購買顧客（For International Customers）：居住於日本海外者，請款金額為「商品金額＋EMS 運費」之總額再加收 5% PayPal 手續費。→我們將發送請款單至您的 PayPal 帳號。</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono font-bold text-accent mb-1">【其他】</p>
+                                        <ul class="space-y-1 text-zinc-300">
+                                            <li>不可取消：基於商品特性，中選後恕不接受任何理由之取消或退貨。</li>
+                                            <li>郵件設定提醒：若有設定垃圾郵件阻擋，請務必將本方信箱（p9toys.sofvi@gmail.com）加入白名單以確保能正常收信。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 矢印切り替えボタン -->
+                            <button type="button" onclick="stepYogen02Slide(-1)" aria-label="Previous slide"
+                                    class="absolute left-2 top-1/2 -translate-y-1/2 z-[3] w-8 h-8 rounded-full bg-black/75 hover:bg-accent text-white border border-white/15 flex items-center justify-center transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            </button>
+                            <button type="button" onclick="stepYogen02Slide(1)" aria-label="Next slide"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 z-[3] w-8 h-8 rounded-full bg-black/75 hover:bg-accent text-white border border-white/15 flex items-center justify-center transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+
+                            <span id="yogen02-slide-counter" class="absolute bottom-2.5 right-2.5 z-[3] font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-black/80 border border-white/15 text-zinc-200">
+                                1 / 5
                             </span>
                         </div>
 
-                        <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-snug mb-2.5">
-                            緑のヨゲンちゃん&amp;赤のアマビエちゃん 抽選エントリー開始
-                        </h3>
+                        <!-- ミニ切り替えバー（01〜03 / STORY / NOTES） -->
+                        <div id="yogen02-thumbs-bar" class="flex items-center justify-center gap-2 mt-4">
+                            <button type="button" onclick="setYogen02Slide(0)" class="y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-accent text-white border border-accent transition-all">01</button>
+                            <button type="button" onclick="setYogen02Slide(1)" class="y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 border border-white/10 hover:text-white transition-all">02</button>
+                            <button type="button" onclick="setYogen02Slide(2)" class="y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 border border-white/10 hover:text-white transition-all">03</button>
+                            <button type="button" onclick="setYogen02Slide(3)" class="y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 border border-white/10 hover:text-white transition-all">STORY</button>
+                            <button type="button" onclick="setYogen02Slide(4)" class="y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 border border-white/10 hover:text-white transition-all">NOTES</button>
+                        </div>
+                    </div>
 
-                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">
-                            クリスマスカラーのヨゲビエが極少量ドロップ!!
+                    <!-- 右側：スペック情報 & リアルタイムカウントダウン & エントリーボタン -->
+                    <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3.5">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/50 text-sky-200 font-mono text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                                    LOTTERY OPEN
+                                </span>
+                                <span class="font-mono text-xs text-zinc-400">P9TOYS × SKULL CUBE 2027 #1</span>
+                            </div>
+
+                            <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-snug mb-5">
+                                Yogen - chan クマ菌完全侵食 変異体<br>
+                                No.02〝Mechanical〟抽選エントリー開始
+                            </h3>
+
+                            <!-- スペック一覧枠 -->
+                            <dl class="rounded-2xl bg-black/45 border border-white/[0.08] p-4 sm:p-5 space-y-2.5 font-mono text-xs">
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 pb-2 border-b border-white/[0.06]">
+                                    <dt class="text-zinc-500 uppercase">NAME</dt>
+                                    <dd class="text-zinc-100 font-semibold sm:text-right">Yogen -chan クマ菌完全侵食 変異体 No.02〝Mechanical〟</dd>
+                                </div>
+                                <div class="flex justify-between gap-2 pb-2 border-b border-white/[0.06]">
+                                    <dt class="text-zinc-500 uppercase">HEIGHT</dt>
+                                    <dd class="text-zinc-100 font-semibold">approximately 14cm</dd>
+                                </div>
+                                <div class="flex justify-between gap-2 pb-2 border-b border-white/[0.06]">
+                                    <dt class="text-zinc-500 uppercase">Parts</dt>
+                                    <dd class="text-zinc-100 font-semibold">6</dd>
+                                </div>
+                                <div class="flex justify-between gap-2 pb-2 border-b border-white/[0.06]">
+                                    <dt class="text-zinc-500 uppercase">PRICE</dt>
+                                    <dd class="text-sky-300 font-bold">¥34,000 (in TAX)</dd>
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+                                    <dt class="text-zinc-500 uppercase">SCHEDULE</dt>
+                                    <dd class="text-zinc-100 font-semibold sm:text-right">1/1 00:00 - 1/6 23:59<span class="block text-[10px] text-zinc-400 font-normal">※早期終了する可能性があります。</span></dd>
+                                </div>
+                            </dl>
+
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-5">
+                                左側のサムネイル枠内の注意事項をご確認のうえ、下のボタンからエントリーしてください。
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-4 border-t border-white/[0.08]">
+                            <!-- リアルタイム残り時間カウントダウンバー（JST） -->
+                            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-black/55 border border-white/[0.1] font-mono text-xs">
+                                <span id="yogen02-countdown-label" class="text-zinc-400 uppercase tracking-wider">TIME LEFT (JST)</span>
+                                <span id="yogen02-countdown-text" class="text-accent font-bold tracking-wider">計算中...</span>
+                            </div>
+
+                            <button id="yogen02-entry-btn" onclick="openLotteryModal()" 
+                                    class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-accent hover:bg-sky-600 text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg shadow-accent/25 hover:scale-[1.01] active:scale-[0.99]">
+                                <span id="yogen02-entry-btn-label">抽選エントリーフォームへ</span>
+                                <svg id="yogen02-entry-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 年末のご挨拶ニュースカード -->
+                <div class="lg:col-span-12 relative rounded-3xl bg-gradient-to-br from-surface via-charcoal to-[#09090B] border border-white/[0.12] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.4)] grid grid-cols-1 sm:grid-cols-12">
+                    <div class="sm:col-span-5 relative bg-[#090707] flex items-center justify-center p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08] aspect-square sm:aspect-auto min-h-[240px] overflow-hidden">
+                        <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-2048x2048_v-frms_webp_49eb42b6-72c1-4b04-8d34-c400ba01e3b8.jpg"
+                             alt="Year-end Thank You Message"
+                             draggable="false"
+                             class="w-full h-full max-w-[260px] max-h-[260px] object-contain rounded-xl drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)]">
+                        <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
+                        <span class="absolute top-3.5 left-3.5 z-[2] font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-200">
+                            MESSAGE
+                        </span>
+                    </div>
+                    <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-zinc-200 font-mono text-[10px] font-bold tracking-wider uppercase">
+                                INFO
+                            </span>
+                            <span class="font-mono text-xs text-zinc-400">2026.12.26</span>
+                        </div>
+                        <h3 class="font-mono font-extrabold text-lg sm:text-2xl text-white leading-snug mb-3">
+                            今年もたくさんのご縁をいただき、本当にありがとうございました！
+                        </h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                            イベント会場まで足を運んでくださった方、Webやさまざまな形で「ヨゲビエ」のソフビを手に取ってくださったすべての皆さまに、心より感謝申し上げます。来年もワクワクするような作品をお届けできるよう制作に励みますので、引き続きよろしくお願いいたします！
                         </p>
                     </div>
+                </div>
 
-                    <div class="pt-4 border-t border-white/[0.08] space-y-3.5">
-                        <div class="font-mono text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
-                            <span>PRICE: <strong class="text-white">各16,000円（税込）</strong></span>
-                            <span id="lottery-deadline-display" class="text-zinc-300">〜 12.16 18:00</span>
+                <!-- 終了済み抽選：スリム1行表示 -->
+                <div class="lg:col-span-12 rounded-2xl bg-charcoal/70 border border-white/[0.08] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg"
+                             alt="Closed Lottery"
+                             class="w-10 h-10 rounded-lg object-contain bg-black/60 border border-white/10 flex-shrink-0">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-white/10">CLOSED</span>
+                                <span class="font-mono text-[10px] text-zinc-500">2026.12.13 - 12.16</span>
+                            </div>
+                            <p class="font-mono text-xs sm:text-sm text-zinc-300 font-semibold truncate mt-0.5">
+                                緑のヨゲンちゃん &amp; 赤のアマビエちゃん 抽選販売
+                            </p>
                         </div>
-
-                        <!-- リアルタイム残り時間カウントダウンバー -->
-                        <div id="lottery-countdown-bar" class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-black/50 border border-white/[0.08] font-mono text-[11px]">
-                            <span class="text-zinc-400 uppercase tracking-wider">TIME LEFT</span>
-                            <span id="lottery-countdown-text" class="text-accent font-bold tracking-wider">計算中...</span>
-                        </div>
-
-                        <button id="news-lottery-open-btn" onclick="openLotteryModal(1, '各16,000円（税込）', 'LIMITED 10 PCS')" 
-                                class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-accent hover:bg-sky-600 text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg shadow-accent/25 hover:scale-[1.01] active:scale-[0.99]">
-                            <span id="news-lottery-btn-label">抽選エントリーフォームへ</span>
-                            <svg id="news-lottery-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </button>
                     </div>
+                    <span class="hidden sm:inline-block font-mono text-[11px] text-zinc-500 flex-shrink-0">受付終了</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- メインコンテンツ：アーカイブ一覧 -->
-    <main id="archive-grid" class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
-        
-        <!-- セクションヘッダー & フィルターコントロール -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10 pb-5 border-b border-white/[0.08]">
-            <div>
-                <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-2">Complete Catalog</p>
-                <h2 class="font-mono font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
-                    ARCHIVE <span id="archive-count-label" class="text-zinc-500 font-mono text-lg sm:text-2xl font-normal ml-2">(4)</span>
-                </h2>
-            </div>
-
-            <!-- キャラクター & エディション別フィルター -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Archive Filter">
-                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-white text-black font-semibold whitespace-nowrap">
-                    All (4)
-                </button>
-                <button data-filter="char:AMABIE-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
-                    AMABIE-CHAN (2)
-                </button>
-                <button data-filter="char:YOGEN-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
-                    YOGEN-CHAN (2)
-                </button>
-                <span class="text-white/15 mx-1">|</span>
-                <button data-filter="Collectable" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
-                    Collectable
-                </button>
-                <button data-filter="Limited" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
-                    Limited
-                </button>
-            </div>
-        </div>
-
-        <!-- アーカイブグリッド -->
-        <div id="catalog-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
-            <!-- JavaScriptでカードをレンダリング -->
-        </div>
-    </main>
-
-    <!-- フッター -->
-    <footer class="border-t border-white/[0.06] bg-charcoal/50 py-12 sm:py-16">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="text-center sm:text-left">
-                <div class="font-mono font-bold text-lg text-white tracking-wider">
-                    AMABIE-CHAN &amp; YOGEN-CHAN
+        <!-- メインコンテンツ：アーカイブ一覧 -->
+        <main id="archive-grid" class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10 pb-5 border-b border-white/[0.08]">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-2">Complete Catalog</p>
+                    <h2 class="font-mono font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                        ARCHIVE <span id="archive-count-label" class="text-zinc-500 font-mono text-lg sm:text-2xl font-normal ml-2">(3)</span>
+                    </h2>
                 </div>
-                <p class="font-mono text-xs text-zinc-500 mt-1 tracking-widest uppercase">
-                    Everywhere is our power spot!!
-                </p>
+
+                <!-- キャラクター & エディション別フィルター -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Archive Filter">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-white text-black font-semibold whitespace-nowrap">
+                        All (3)
+                    </button>
+                    <button data-filter="char:AMABIE-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
+                        AMABIE-CHAN (1)
+                    </button>
+                    <button data-filter="char:YOGEN-CHAN" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
+                        YOGEN-CHAN (2)
+                    </button>
+                    <span class="text-white/15 mx-1">|</span>
+                    <button data-filter="Collectable" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
+                        Collectable
+                    </button>
+                    <button data-filter="Limited" class="filter-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all bg-surface text-zinc-400 hover:text-white border border-white/[0.08] whitespace-nowrap">
+                        Limited
+                    </button>
+                </div>
             </div>
-            
-            <div class="font-mono text-xs text-zinc-600 text-center sm:text-right">
-                <p>SOFT VINYL FIGURE ARCHIVE / p9toys</p>
+
+            <!-- アーカイブグリッド -->
+            <div id="catalog-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7"></div>
+        </main>
+
+        <!-- フッター -->
+        <footer class="border-t border-white/[0.06] bg-charcoal/50 py-12 sm:py-16">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left">
+                    <div class="font-mono font-bold text-lg text-white tracking-wider">
+                        AMABIE-CHAN &amp; YOGEN-CHAN
+                    </div>
+                    <p class="font-mono text-xs text-zinc-500 mt-1 tracking-widest uppercase">
+                        Everywhere is our power spot!!
+                    </p>
+                </div>
+                
+                <div class="font-mono text-xs text-zinc-600 text-center sm:text-right">
+                    <p>SOFT VINYL FIGURE ARCHIVE / p9toys</p>
+                    <p class="mt-1">©️ P9TOYS</p>
+                </div>
             </div>
-        </div>
-    </footer>
+        </footer>
+    </div>
 
     <!-- 詳細ビューモーダル（ライトボックス） -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/90 backdrop-blur-xl transition-opacity duration-300" role="dialog" aria-modal="true">
@@ -517,58 +763,42 @@
 
         <div id="modal-backdrop" class="min-h-full flex items-center justify-center p-4 py-16 sm:p-8">
             <div class="relative w-full max-w-4xl bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
-                <!-- 左側：ソフビ写真 -->
                 <div class="md:col-span-7 bg-[#090707] relative flex items-center justify-center p-6 sm:p-10 aspect-square md:aspect-auto">
                     <img id="modal-img" src="" alt="Sofvi Detail" draggable="false" class="w-full h-full max-h-[340px] sm:max-h-[480px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] transition-transform duration-500">
                     <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                    <span id="modal-num-badge" class="absolute top-4 left-4 sm:top-5 sm:left-5 font-mono text-xs px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">
-                        #01
-                    </span>
+                    <span id="modal-num-badge" class="absolute top-4 left-4 sm:top-5 sm:left-5 font-mono text-xs px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">#01</span>
                 </div>
 
-                <!-- 右側：スペック & カラー解説 -->
                 <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-surface">
                     <div>
                         <div class="flex items-center gap-2 font-mono text-xs text-accent uppercase tracking-widest mb-2">
                             <span>p9toys Official</span>
                         </div>
-                        <h3 id="modal-char" class="font-mono font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                            YOGEN-CHAN Green Holiday
-                        </h3>
-                        <p id="modal-color" class="font-mono font-semibold text-base sm:text-lg text-zinc-200 mt-1">
-                            Colorway Name
-                        </p>
-
-                        <!-- カラースウォッチ -->
+                        <h3 id="modal-char" class="font-mono font-extrabold text-2xl sm:text-3xl text-white tracking-tight"></h3>
+                        <p id="modal-color" class="font-mono font-semibold text-base sm:text-lg text-zinc-200 mt-1"></p>
                         <div class="flex flex-wrap items-center gap-2 mt-4" id="modal-swatches"></div>
-
                         <div class="h-[1px] w-full bg-white/[0.08] my-5 sm:my-6"></div>
-
-                        <p id="modal-desc" class="text-sm text-zinc-400 leading-relaxed">
-                            ソフビのアーカイブ解説文が入ります。
-                        </p>
-
+                        <p id="modal-desc" class="text-sm text-zinc-400 leading-relaxed"></p>
                         <dl class="mt-5 sm:mt-6 space-y-2.5 font-mono text-xs">
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
-                                <dt class="text-zinc-500">PRODUCT NO.</dt>
-                                <dd id="modal-spec-no" class="text-zinc-200 font-semibold">NO. 001</dd>
+                                <dt class="text-zinc-500">NAME</dt>
+                                <dd id="modal-spec-name" class="text-zinc-200 font-semibold text-right"></dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">CHARACTER</dt>
-                                <dd id="modal-spec-char" class="text-zinc-200 font-semibold">YOGEN-CHAN</dd>
+                                <dd id="modal-spec-char" class="text-zinc-200 font-semibold"></dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">COLOR</dt>
-                                <dd id="modal-spec-color" class="text-zinc-200 font-semibold text-right">Green Holiday
-                                </dd>
+                                <dd id="modal-spec-color" class="text-zinc-200 font-semibold text-right"></dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
-                                <dt class="text-zinc-500">EDITION</dt>
-                                <dd id="modal-spec-edition" class="text-zinc-200 font-semibold">10 PCS</dd>
+                                <dt class="text-zinc-500">YEAR</dt>
+                                <dd id="modal-spec-year" class="text-zinc-200 font-semibold"></dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">CATEGORY</dt>
-                                <dd id="modal-spec-category" class="font-semibold uppercase">COLLECTABLE</dd>
+                                <dd id="modal-spec-category" class="font-semibold uppercase"></dd>
                             </div>
                             <div class="flex justify-between py-1.5 border-b border-white/[0.05]">
                                 <dt class="text-zinc-500">MATERIAL</dt>
@@ -577,19 +807,27 @@
                         </dl>
                     </div>
 
-                    <!-- 前後ナビゲーション & 閉じるボタン -->
                     <div class="space-y-3 mt-6 sm:mt-8 pt-4 border-t border-white/[0.08]">
-                        <div id="modal-nav-buttons" class="flex items-center justify-between gap-3">
-                            <button id="prev-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">
-                                <span>← PREV</span>
+                        <div class="flex items-center gap-2.5">
+                            <button id="modal-like-btn" type="button" onclick="handleModalLike()" class="flex-1 py-3 px-4 rounded-xl border font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all">
+                                <svg id="modal-like-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                <span id="modal-like-text">LIKE</span>
+                                <span id="modal-like-count" class="px-2 py-0.5 rounded-full bg-black/30">0</span>
                             </button>
-                            <button id="next-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">
-                                <span>NEXT →</span>
+                            <button id="modal-x-share-btn" type="button" onclick="handleModalXShare()" aria-label="Share on X" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.12] hover:border-white/40 text-zinc-200 hover:text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                                </svg>
+                                <span>REPOST</span>
                             </button>
                         </div>
-                        <button id="close-modal-bottom" class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white hover:text-black border border-white/10 font-mono text-xs font-semibold tracking-widest uppercase text-zinc-200 transition-colors">
-                            CLOSE VIEW
-                        </button>
+                        <div id="modal-nav-buttons" class="flex items-center justify-between gap-3">
+                            <button id="prev-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">← PREV</button>
+                            <button id="next-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">NEXT →</button>
+                        </div>
+                        <button id="close-modal-bottom" class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white hover:text-black border border-white/10 font-mono text-xs font-semibold tracking-widest uppercase text-zinc-200 transition-colors">CLOSE VIEW</button>
                     </div>
                 </div>
             </div>
@@ -605,445 +843,382 @@
         </button>
 
         <div id="lottery-backdrop" class="min-h-full flex items-center justify-center p-4 py-16 sm:p-8">
-            <div class="relative w-full max-w-6xl bg-surface border-2 border-white/60 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.12)]">
-                <!-- フォーム入力画面 -->
-                <div id="lottery-form-view" class="grid grid-cols-1 lg:grid-cols-12">
-                    <!-- 左側：対象ソフビ画像スライダー＆注意事項＆スペックプレビュー -->
-                    <div class="lg:col-span-6 bg-[#090707] relative flex flex-col justify-between p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/25">
-                        <!-- ギャラリー切り替えエリア -->
-                        <div class="relative my-2 sm:my-4 flex items-center justify-center min-h-[340px] sm:min-h-[460px] lg:min-h-[540px] group">
-                            <img id="lottery-item-img" 
-                                 src="https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg" 
-                                 alt="Lottery Target Sofvi" 
-                                 draggable="false"
-                                 class="w-full h-full max-h-[300px] sm:max-h-[360px] object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.9)] transition-all duration-300">
-                            <div id="lottery-img-shield" class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-
-                            <!-- 3枚目：注意事項テキストビュー -->
-                            <div id="lottery-notes-slide" class="hidden absolute inset-0 z-[2] bg-charcoal/95 border border-white/15 rounded-2xl p-5 sm:p-7 overflow-y-auto text-left text-xs sm:text-sm text-zinc-200 leading-relaxed space-y-4">
-                                <!-- 言語切り替えタブ -->
-                                <div class="sticky top-0 z-10 flex items-center gap-1.5 bg-charcoal/95 backdrop-blur-md pb-2.5 mb-2 border-b border-white/10">
-                                    <button type="button" onclick="switchNotesLang('ja')" id="notes-lang-btn-ja"
-                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-accent text-white transition-colors">
-                                        日本語
-                                    </button>
-                                    <button type="button" onclick="switchNotesLang('en')" id="notes-lang-btn-en"
-                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">
-                                        ENGLISH
-                                    </button>
-                                    <button type="button" onclick="switchNotesLang('zh')" id="notes-lang-btn-zh"
-                                            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors">
-                                        繁體中文
-                                    </button>
-                                </div>
-
-                                <!-- 日本語 -->
-                                <div id="notes-content-ja" class="space-y-3.5">
-                                    <p class="font-semibold text-white">以下をよくお読み頂き、お申込み下さい。</p>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【注意事項】</p>
-                                        <ul class="space-y-1 text-zinc-300">
-                                            <li>・ご希望の方は、必要事項をご記入ください。</li>
-                                            <li>※ヨゲンちゃんとアマビエちゃんの両方を選択可能です。抽選はそれぞれ別に行います。</li>
-                                            <li>・応募者多数の場合は選考抽選となります。</li>
-                                            <li>・当選者のみご記入いただいたメールアドレスにご連絡いたします。</li>
-                                            <li>・返品交換はできません。</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【抽選期間】</p>
-                                        <p>-  只今より2026年12月16日（水）18:00まで<br><span class="text-zinc-400">※早期終了する可能性がございます。</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【応募条件】</p>
-                                        <p>- p9toysのInstagram、Xの両方のアカウントをフォローしていること。</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【結果発表】 <span class="font-sans font-normal text-zinc-200">※当選者のみにメールにてご連絡いたします。</span></p>
-                                        <p>※諸事情によりご連絡が遅れる場合があります。</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【配送について】</p>
-                                        <ul class="space-y-1">
-                                            <li>・12/21以降の発送になります。</li>
-                                            <li>・当選通知後、3日以内のご入金をお願いいたします。</li>
-                                            <li>・期日までのご入金が難しい場合はご相談ください。</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【送料について】</p>
-                                        <p>国内発送はすべて着払いとなります。商品代金とは別に送料が発生いたしますのでご注意ください。</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【その他】</p>
-                                        <ul class="space-y-1">
-                                            <li>- 海外からご購入の方へ（For International Customers） 海外在住の方は、商品代金と送料の合計額にPayPal手数料5%を加算した金額でのご請求となります。→Paypalアカウント宛に請求いたします。</li>
-                                            <li>- キャンセル不可： 商品の性質上、当選後のキャンセル・返品はご遠慮ください</li>
-                                            <li>- ドメイン指定について： 迷惑メール設定をされている方は、当方からのメール（p9toys.sofvi@gmail.com）を受信できるよう設定をお願いします。</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <!-- English -->
-                                <div id="notes-content-en" class="hidden space-y-3.5">
-                                    <p class="font-semibold text-white">Please read the following carefully before applying.</p>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[IMPORTANT NOTES]</p>
-                                        <ul class="space-y-1 text-zinc-300">
-                                            <li>• Please fill in all required fields to enter the lottery.</li>
-                                            <li>* You can select both YOGEN-CHAN and AMABIE-CHAN. The lottery will be conducted separately for each item.</li>
-                                            <li>• If there are many applicants, winners will be selected by lottery.</li>
-                                            <li>• Only winners will be contacted via the email address provided.</li>
-                                            <li>• No returns or exchanges will be accepted.</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[LOTTERY PERIOD]</p>
-                                        <p>- From now until Wednesday, December 16, 2026 at 18:00 (JST)<br><span class="text-zinc-400">* The entry period may close early without prior notice.</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[ENTRY REQUIREMENTS]</p>
-                                        <p>- Must be following both p9toys' official Instagram and X (Twitter) accounts.</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[WINNER ANNOUNCEMENT]</p>
-                                        <ul class="space-y-1">
-                                            <li>* Only selected winners will be notified by email.</li>
-                                            <li>* Notification may be delayed due to unforeseen circumstances.</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[SHIPPING &amp; PAYMENT]</p>
-                                        <ul class="space-y-1">
-                                            <li>• Shipping will begin from December 21 onwards.</li>
-                                            <li>• Please complete payment within 3 days of receiving the winning notification.</li>
-                                            <li>• Please contact us if it is difficult to make payment by the due date.</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[SHIPPING FEES]</p>
-                                        <p>All domestic shipments within Japan are Cash on Delivery (COD). Please note that shipping fees will be charged separately from the item price.</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">[OTHERS]</p>
-                                        <ul class="space-y-1">
-                                            <li>- For International Customers: Customers residing outside Japan will be billed the total of the item price and shipping fee plus a 5% PayPal fee. An invoice will be sent to your PayPal account.</li>
-                                            <li>- No Cancellations: Due to the nature of the product, cancellations and returns after winning are strictly prohibited.</li>
-                                            <li>- Email Settings: Please configure your spam filter to allow emails from (p9toys.sofvi@gmail.com).</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <!-- 繁體中文 -->
-                                <div id="notes-content-zh" class="hidden space-y-3.5">
-                                    <p class="font-semibold text-white">報名前請務必詳閱以下內容。</p>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【注意事項】</p>
-                                        <ul class="space-y-1 text-zinc-300">
-                                            <li>・欲參加抽選者，請填寫所有必填項目。</li>
-                                            <li>※可同時勾選「YOGEN-CHAN」與「AMABIE-CHAN」，兩款商品將分開進行抽選。</li>
-                                            <li>・若報名人數眾多，將採取嚴格抽選制。</li>
-                                            <li>・僅會透過您填寫的電子郵件聯繫中選者。</li>
-                                            <li>・恕不接受退貨或換貨。</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【抽選期間】</p>
-                                        <p>- 即日起至 2026 年 12 月 16 日（週三）18:00 止（日本時間）<br><span class="text-zinc-400">※活動有可能提前結束，敬請見諒。</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【報名條件】</p>
-                                        <p>- 必須同時追蹤 p9toys 的官方 Instagram 與 X（原 Twitter）帳號。</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【結果發表】</p>
-                                        <ul class="space-y-1">
-                                            <li>※僅會以電子郵件個別通知中選者。</li>
-                                            <li>※視情況聯繫時間可能會有所延遲。</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【配送與付款說明】</p>
-                                        <ul class="space-y-1">
-                                            <li>・商品將於 12 月 21 日起陸續寄出。</li>
-                                            <li>・收到中選通知後，請於 3 日內完成付款手續。</li>
-                                            <li>・若於期限內付款有困難，請提前與我們聯繫協商。</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【運費說明】</p>
-                                        <p>日本國內寄送一律採用貨到付款（運費到付），運費需於商品代金之外另計，敬請留意。</p>
-                                    </div>
-                                    <div>
-                                        <p class="font-mono font-bold text-accent mb-1">【其他】</p>
-                                        <ul class="space-y-1">
-                                            <li>- 致海外購買顧客（For International Customers）：居住於日本海外者，請款金額為「商品金額＋運費」之總額再加收 5% PayPal 手續費。→我們將發送請款單至您的 PayPal 帳號。</li>
-                                            <li>- 不可取消：基於商品特性，中選後恕不接受任何理由之取消或退貨。</li>
-                                            <li>- 郵件設定提醒：若有設定垃圾郵件阻擋，請務必將本方信箱（p9toys.sofvi@gmail.com）加入白名單以確保能正常收信。</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 前へ・次へ切り替えボタン -->
-                            <button type="button" id="lottery-img-prev" aria-label="Previous slide"
-                                    class="absolute left-1.5 top-1/2 -translate-y-1/2 z-[3] w-9 h-9 rounded-full bg-black/75 hover:bg-accent text-white border border-white/15 flex items-center justify-center transition-all shadow-lg">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </button>
-                            <button type="button" id="lottery-img-next" aria-label="Next slide"
-                                    class="absolute right-1.5 top-1/2 -translate-y-1/2 z-[3] w-9 h-9 rounded-full bg-black/75 hover:bg-accent text-white border border-white/15 flex items-center justify-center transition-all shadow-lg">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </button>
-
-                            <!-- 枚数インジケーター -->
-                            <span id="lottery-img-counter" class="absolute bottom-2 right-2 z-[3] font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-black/75 border border-white/10 text-zinc-300">
-                                1 / 3
-                            </span>
-                        </div>
-
-                        <!-- ミニサムネイル切り替えバー -->
-                        <div id="lottery-thumbs-container" class="flex items-center justify-center gap-2.5"></div>
+            <div class="relative w-full max-w-2xl bg-surface border border-white/20 rounded-3xl overflow-hidden shadow-2xl">
+                <div id="lottery-form-view" class="p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 border border-accent/40 text-sky-200 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+                        OFFICIAL LOTTERY ENTRY
                     </div>
+                    <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                        Yogen-chan No.02〝Mechanical〟抽選エントリー
+                    </h3>
+                    <p class="font-mono text-xs text-zinc-400 mt-1 mb-5">
+                        PRICE: ¥34,000 (in TAX) / SCHEDULE: 1/1 00:00 - 1/6 23:59 (JST)
+                    </p>
 
-                    <!-- 右側：エントリーフォーム -->
-                    <div class="lg:col-span-6 overflow-hidden">
-                        <div class="p-6 sm:p-8 pb-4 sm:pb-5 border-b border-white/[0.08]">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/40 text-sky-200 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-2">
-                                OFFICIAL LOTTERY ENTRY
-                            </div>
-                            <h3 class="font-mono font-extrabold text-xl sm:text-2xl text-white tracking-tight">
-                                抽選販売エントリーフォーム
-                            </h3>
-                            <p id="lottery-target-title" class="font-mono text-xs text-zinc-400 mt-2">
-                                ENTRY PERIOD: 2026.12.13 — 12.16 18:00
-                            </p>
+                    <iframe name="gas-hidden-iframe" id="gas-hidden-iframe" class="hidden"></iframe>
+
+                    <form id="lottery-entry-form"
+                          action="https://script.google.com/macros/s/AKfycbzAndeJYaqiQFLVlg8tnIXd9E8_BYWmTtZTEKJn5_1OkUIQNCxnw8oYq4MOThn8Ahw/exec"
+                          method="POST"
+                          target="gas-hidden-iframe"
+                          class="space-y-3.5">
+                        <input type="hidden" name="targetItem" value="Yogen-chan クマ菌完全侵食 変異体 No.02 Mechanical">
+                        <input type="hidden" name="sheetName" value="202701_skullcube">
+
+                        <!-- ハニーポット（人間には見えないボット対策用ダミー項目） -->
+                        <div class="hidden" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+                            <label for="website-honeypot">Website (leave blank)</label>
+                            <input type="text" id="website-honeypot" name="website" tabindex="-1" autocomplete="off">
                         </div>
 
-                        <div class="p-6 sm:p-8 pt-4 sm:pt-5">
-                            <iframe name="gas-hidden-iframe" id="gas-hidden-iframe" class="hidden"></iframe>
-
-                            <form id="lottery-entry-form" 
-                                  action="https://script.google.com/macros/s/AKfycbzDWMObB1VLorTMiRQ68P3MsVbWjoNutmEUVfrIiFN29Ux2m2xKIrZ2wYOcbwa79NaN/exec"
-                                  method="POST"
-                                  target="gas-hidden-iframe"
-                                  class="mt-4 space-y-3.5">
-                                <input type="hidden" name="targetItem" id="lottery-hidden-target" value="YOGEN-CHAN — Green Holiday / AMABIE-CHAN — Red Holiday">
-
-                                <!-- 希望アイテム選択チェックボックス（2種） -->
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1.5">希望アイテム / DESIRED ITEM <span class="text-accent">*</span></label>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
-                                            <input type="checkbox" name="desiredItems" value="YOGEN-CHAN — Green Holiday" checked
-                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-emerald-500 focus:ring-emerald-500">
-                                            <div class="min-w-0">
-                                                <div class="flex items-center gap-1.5">
-                                                    <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
-                                                    <span class="font-mono text-xs font-bold text-white truncate">緑のヨゲンちゃん</span>
-                                                </div>
-                                                <p class="font-mono text-[10px] text-zinc-400 truncate">YOGEN-CHAN Green Holiday</p>
-                                                <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
-                                            </div>
-                                        </label>
-
-                                        <label class="flex items-center gap-3 p-3 rounded-xl bg-charcoal border border-white/45 hover:border-white cursor-pointer transition-colors">
-                                            <input type="checkbox" name="desiredItems" value="AMABIE-CHAN — Red Holiday" checked
-                                                   class="desired-item-checkbox w-4 h-4 rounded border-white/60 bg-obsidian text-red-500 focus:ring-red-500">
-                                            <div class="min-w-0">
-                                                <div class="flex items-center gap-1.5">
-                                                    <span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span>
-                                                    <span class="font-mono text-xs font-bold text-white truncate">赤のアマビエちゃん</span>
-                                                </div>
-                                                <p class="font-mono text-[10px] text-zinc-400 truncate">AMABIE-CHAN Red Holiday</p>
-                                                <p class="font-mono text-[11px] font-bold text-sky-300 mt-0.5">16,000円（送料着払い）</p>
-                                            </div>
-                                        </label>
-                                    </div>
-                                    <p id="desired-item-error" class="hidden font-mono text-[11px] text-red-400 mt-1.5">
-                                        ※ 少なくとも1つの希望アイテムを選択してください。
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">お名前 / FULL NAME <span class="text-accent">*</span></label>
-                                    <input type="text" name="name" required placeholder="山田 太郎 / Taro Yamada"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <div>
-                                        <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">メールアドレス / EMAIL <span class="text-accent">*</span></label>
-                                        <input type="email" name="email" required placeholder="example@email.com"
-                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                    </div>
-
-                                    <div>
-                                        <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">電話番号 / PHONE <span class="text-accent">*</span></label>
-                                        <input type="tel" name="phone" required placeholder="090-0000-0000"
-                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">Country (overseas only) <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
-                                    <input type="text" name="country" placeholder="Japan / USA / Taiwan..."
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                </div>
-                                
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">郵便番号 / POSTAL CODE <span class="text-accent">*</span></label>
-                                    <div class="relative">
-                                        <input type="text" id="lottery-postal-input" name="postalCode" required placeholder="0000000（ハイフンなし可・住所自動入力）"
-                                               class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                        <span id="postal-lookup-status" class="hidden absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-accent">
-                                            検索中...
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">配送先住所 / SHIPPING ADDRESS <span class="text-accent">*</span></label>
-                                    <input type="text" id="lottery-address-input" name="address" required placeholder="東京都渋谷区...（番地・建物名までご記入ください）"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">X (Twitter) ID <span class="text-accent">*</span></label>
-                                    <input type="text" name="twitter" required placeholder="@から始まるID"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">Instagram ID <span class="text-accent">*</span></label>
-                                    <input type="text" name="instagram" required placeholder="@から始まるID"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors">
-                                </div>
-
-                                <div>
-                                    <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">コメント・メッセージ / COMMENT <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
-                                    <textarea name="comment" rows="2" placeholder="作品へのメッセージやご要望などがあればご記入ください（任意）"
-                                              class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/45 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/60 transition-colors resize-none"></textarea>
-                                </div>
-
-                                <div class="pt-1">
-                                    <label class="flex items-start gap-2.5 cursor-pointer text-xs text-zinc-300 leading-relaxed">
-                                        <input type="checkbox" required class="mt-0.5 rounded border-white/60 bg-charcoal text-accent focus:ring-white">
-                                        <span>お一人様1回限りのご応募となります。当選者様へのみメールにて決済・発送のご案内をお送りいたします。</span>
-                                    </label>
-                                </div>
-
-                                <button id="lottery-submit-btn" type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-accent hover:bg-sky-600 text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg shadow-accent/25 mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                    エントリーを送信する / SUBMIT ENTRY
-                                </button>
-                            </form>
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">1. メールアドレス / EMAIL <span class="text-accent">*</span></label>
+                            <input type="email" name="email" required placeholder="example@email.com"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
                         </div>
-                    </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">2. お名前 / FULL NAME <span class="text-accent">*</span></label>
+                            <input type="text" name="name" required placeholder="山田 太郎 / Taro Yamada"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">3. 郵便番号 / POSTAL CODE <span class="text-accent">*</span></label>
+                            <input type="text" id="lottery-postal-input" name="postalCode" required placeholder="0000000（ハイフンなし可・住所自動入力）"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">4. 配送先住所 / SHIPPING ADDRESS <span class="text-accent">*</span></label>
+                            <input type="text" id="lottery-address-input" name="address" required placeholder="東京都渋谷区...（番地・建物名までご記入ください）"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">5. 電話番号 / PHONE <span class="text-accent">*</span></label>
+                            <input type="tel" name="phone" required placeholder="090-0000-0000"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">6. Country (Overseas only) <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
+                            <input type="text" name="country" placeholder="USA / Taiwan..."
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">7. X (Twitter) ID <span class="text-accent">*</span></label>
+                            <input type="text" name="twitter" required placeholder="@から始まるID"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">8. Instagram ID <span class="text-accent">*</span></label>
+                            <input type="text" name="instagram" required placeholder="@から始まるID"
+                                   class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase mb-1">9. コメント・メッセージ / COMMENT <span class="text-zinc-500 text-[10px]">(OPTIONAL)</span></label>
+                            <textarea name="comment" rows="2" placeholder="作品へのメッセージやご要望などがあればご記入ください（任意）"
+                                      class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/30 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-1">
+                            <label class="flex items-start gap-2.5 cursor-pointer text-xs text-zinc-300 leading-relaxed">
+                                <input type="checkbox" required class="mt-0.5 rounded border-white/60 bg-charcoal text-accent focus:ring-white">
+                                <span>お一人様1回限りのご応募となります。当選者様へのみメールにて決済・発送のご案内をお送りいたします。</span>
+                            </label>
+                        </div>
+
+                        <button id="lottery-submit-btn" type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-accent hover:bg-sky-600 text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg shadow-accent/25 mt-2">
+                            エントリーを送信する / SUBMIT ENTRY
+                        </button>
+                    </form>
                 </div>
 
                 <!-- 送信完了画面 -->
                 <div id="lottery-success-view" class="hidden py-12 px-6 text-center">
                     <div class="w-14 h-14 rounded-full bg-accent/20 border border-accent/40 text-accent flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                        </svg>
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                     </div>
                     <p class="font-mono text-xs text-accent uppercase tracking-widest mb-1">ENTRY COMPLETED</p>
                     <h4 class="font-mono font-extrabold text-2xl text-white mb-3">抽選エントリーを受け付けました</h4>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-                        ご応募ありがとうございます。抽選結果の発表まで今しばらくお待ちください。
-                    </p>
-                    <button onclick="closeLotteryModal()" class="px-8 py-3 rounded-xl bg-white text-black font-mono text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-colors">
-                        CLOSE
-                    </button>
-                </div>
-
-                <!-- 受付終了画面 -->
-                <div id="lottery-closed-view" class="hidden py-14 px-6 text-center">
-                    <div class="w-14 h-14 rounded-full bg-zinc-800 border border-white/15 text-zinc-400 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <p class="font-mono text-xs text-zinc-400 uppercase tracking-widest mb-1">LOTTERY CLOSED</p>
-                    <h4 class="font-mono font-extrabold text-2xl text-white mb-3">今回の抽選エントリーは終了しました</h4>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-                        多数のご応募ありがとうございました。次回のリリース・抽選情報はNEWSおよび公式Instagramにてご案内いたします。
-                    </p>
-                    <button onclick="closeLotteryModal()" class="px-8 py-3 rounded-xl bg-white text-black font-mono text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-colors">
-                        CLOSE
-                    </button>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-6">ご応募ありがとうございます。抽選結果の発表まで今しばらくお待ちください。</p>
+                    <button onclick="closeLotteryModal()" class="px-8 py-3 rounded-xl bg-white text-black font-mono text-xs font-bold tracking-widest uppercase hover:bg-zinc-200 transition-colors">CLOSE</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        /**
-         * 抽選エントリー締切日時設定（日本時間 JST）
-         */
-        const LOTTERY_START_DATE = "2026.12.13";
-        const LOTTERY_DEADLINE   = "2026-12-16T18:00:00+09:00";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAndeJYaqiQFLVlg8tnIXd9E8_BYWmTtZTEKJn5_1OkUIQNCxnw8oYq4MOThn8Ahw/exec";
 
-        function isLotteryExpired() {
-            return Date.now() >= new Date(LOTTERY_DEADLINE).getTime();
+        // ☀️Whether ビュー切り替え（トップのヘッダーを残したまま表示）
+        let isWhetherOpen = false;
+        function switchMainView(mode) {
+            const whetherContainer = document.getElementById('whether-view-container');
+            const whetherIframe = document.getElementById('whether-iframe');
+            const mainWrapper = document.getElementById('main-archive-wrapper');
+            const toggleBtn = document.getElementById('whether-toggle-btn');
+
+            if (mode === 'whether') {
+                if (whetherIframe && !whetherIframe.src) {
+                    whetherIframe.src = 'https://excamperz.p9toys.com/whether/';
+                }
+                whetherContainer?.classList.remove('hidden');
+                mainWrapper?.classList.add('hidden');
+                toggleBtn?.classList.add('bg-accent/25', 'border-accent');
+                isWhetherOpen = true;
+                window.scrollTo({ top: 0 });
+            } else {
+                whetherContainer?.classList.add('hidden');
+                mainWrapper?.classList.remove('hidden');
+                toggleBtn?.classList.remove('bg-accent/25', 'border-accent');
+                isWhetherOpen = false;
+            }
+        }
+        function toggleWhetherView() {
+            switchMainView(isWhetherOpen ? 'archive' : 'whether');
         }
 
-        // Google Apps Script ウェブアプリURL
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDWMObB1VLorTMiRQ68P3MsVbWjoNutmEUVfrIiFN29Ux2m2xKIrZ2wYOcbwa79NaN/exec";
+        // Yogen-chan No.02 Mechanical スライダー制御（01〜03 写真 / 04 STORY / 05 NOTES）
+        const yogen02Photos = [
+            "https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_01.jpg",
+            "https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_02.jpg",
+            "https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_03.jpg"
+        ];
+        let yogen02SlideIdx = 0;
+
+        function setYogen02Slide(index) {
+            yogen02SlideIdx = (index + 5) % 5;
+            const mainImg = document.getElementById('yogen02-main-img');
+            const imgShield = document.getElementById('yogen02-img-shield');
+            const storySlide = document.getElementById('yogen02-story-slide');
+            const notesSlide = document.getElementById('yogen02-notes-slide');
+            const counter = document.getElementById('yogen02-slide-counter');
+            const thumbs = document.querySelectorAll('.y02-thumb');
+
+            if (yogen02SlideIdx < 3) {
+                storySlide?.classList.add('hidden');
+                notesSlide?.classList.add('hidden');
+                if (mainImg) {
+                    mainImg.src = yogen02Photos[yogen02SlideIdx];
+                    mainImg.classList.remove('hidden');
+                }
+                imgShield?.classList.remove('hidden');
+            } else if (yogen02SlideIdx === 3) {
+                mainImg?.classList.add('hidden');
+                imgShield?.classList.add('hidden');
+                notesSlide?.classList.add('hidden');
+                storySlide?.classList.remove('hidden');
+            } else {
+                mainImg?.classList.add('hidden');
+                imgShield?.classList.add('hidden');
+                storySlide?.classList.add('hidden');
+                notesSlide?.classList.remove('hidden');
+            }
+
+            if (counter) counter.textContent = `${yogen02SlideIdx + 1} / 5`;
+
+            thumbs.forEach((btn, idx) => {
+                if (idx === yogen02SlideIdx) {
+                    btn.className = 'y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-accent text-white border border-accent transition-all';
+                } else {
+                    btn.className = 'y02-thumb px-2.5 py-1.5 rounded-lg font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 border border-white/10 hover:text-white transition-all';
+                }
+            });
+        }
+        function stepYogen02Slide(delta) {
+            setYogen02Slide(yogen02SlideIdx + delta);
+        }
+
+        function switchYogen02StoryLang(lang) {
+            ['ja', 'en', 'zh'].forEach(code => {
+                const btn = document.getElementById(`yogen02-story-btn-${code}`);
+                const el = document.getElementById(`yogen02-story-${code}`);
+                if (!btn || !el) return;
+                if (code === lang) {
+                    btn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-accent text-white transition-colors';
+                    el.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors';
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function switchYogen02NotesLang(lang) {
+            ['ja', 'en', 'zh'].forEach(code => {
+                const btn = document.getElementById(`yogen02-notes-btn-${code}`);
+                const el = document.getElementById(`yogen02-notes-${code}`);
+                if (!btn || !el) return;
+                if (code === lang) {
+                    btn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-accent text-white transition-colors';
+                    el.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold bg-white/[0.06] text-zinc-400 hover:text-white transition-colors';
+                    el.classList.add('hidden');
+                }
+            });
+        }
 
         // ヒーロー背景スライドショー画像リスト
         const heroSlides = [
             "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_96b931ae-64a0-4129-9445-3d5761a34c83.jpg"
         ];
 
-        // エントリーフォーム用サムネイルスライドショー設定画像リスト（画像の実色とビーム同系色を一致）
-        const lotteryThumbSlides = [
-            {
-                url: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg",
-                badge: "YOGEN-CHAN #01",
-                beamBase: "rgba(34, 197, 94, 0.25)",
-                beamMain: "#22C55E",
-                beamGlow: "#86EFAC",
-                cardShadow: "0 15px 45px rgba(34, 197, 94, 0.18)",
-                cardBorder: "rgba(34, 197, 94, 0.35)",
-                glowBg: "rgba(34, 197, 94, 0.18)"
-            },
-            {
-                url: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg",
-                badge: "AMABIE-CHAN #01",
-                beamBase: "rgba(239, 68, 68, 0.25)",
-                beamMain: "#EF4444",
-                beamGlow: "#FCA5A5",
-                cardShadow: "0 15px 45px rgba(239, 68, 68, 0.18)",
-                cardBorder: "rgba(239, 68, 68, 0.35)",
-                glowBg: "rgba(239, 68, 68, 0.18)"
-            }
-        ];
-
-        // アーカイブデータ（全4エディション：#01〜#04）
+        // アーカイブデータ（AMABIE-CHAN 1 / YOGEN-CHAN 2 / TOTAL 3）
         const sofviArchive = [
-            { id: 1, displayNo: "01", char: "YOGEN-CHAN", color: "Green Holiday", category: "Collectable", edition: "10 PCS", colors: ["rgba(22, 163, 74, 0.72)", "#CBD5E1", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "2027 限定クリスマスカラー!! " },
-            { id: 2, displayNo: "01", char: "AMABIE-CHAN", color: "Red Holiday", category: "Collectable", edition: "10 PCS", colors: ["rgba(225, 29, 72, 0.72)", "#FACC15", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "2027 限定クリスマスカラー!!" },
-            { id: 3, comingSoon: true, displayNo: "02", char: "AMABIE-CHAN", color: "Sakura Pearl", category: "Limited", edition: "30 PCS", colors: ["#F472B6", "#FB7185", "#FFF1F2", "#FDE047"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "パール塗装を施した限定エディション。" },
-            { id: 4, comingSoon: true, displayNo: "02", char: "YOGEN-CHAN", color: "Midnight Blue", category: "Limited", edition: "30 PCS", colors: ["#0F172A", "#0284C7", "#38BDF8", "#FACC15"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "夜空をイメージした深みのあるブルー塗装の限定エディション。" }
+            { id: 1, displayNo: "01", char: "YOGEN-CHAN", color: "Green Holiday", category: "Collectable", year: "2026 DEC", colors: ["rgba(22, 163, 74, 0.72)", "#CBD5E1", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_51c93632-63a7-4e65-ab7b-6d48ac737780.jpg", desc: "2027 限定クリスマスカラー!!" },
+            { id: 2, displayNo: "01", char: "AMABIE-CHAN", color: "Red Holiday", category: "Collectable", year: "2026 DEC", colors: ["rgba(225, 29, 72, 0.72)", "#FACC15", "rgba(255, 255, 255, 0.25)", "#FFFFFF"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "2027 限定クリスマスカラー!!" },
+            { id: 3, comingSoon: false, displayNo: "02", char: "YOGEN-CHAN", color: "Mechanical", category: "Limited", year: "2027 JAN", colors: ["#18181B", "#71717A", "#CBD5E1", "#EF4444"], img: "https://raw.githubusercontent.com/p9toyssofvi/yogebie/main/images/yogen_02_01.jpg", desc: "クマ菌完全侵食 変異体 No.02〝Mechanical〟" },
+            { id: 4, hidden: true, comingSoon: true, displayNo: "02", char: "AMABIE-CHAN", color: "Sakura Pearl", category: "Limited", year: "TBA", colors: ["#F472B6", "#FB7185", "#FFF1F2", "#FDE047"], img: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg", desc: "パール塗装を施した限定エディション。" }
         ];
 
         const visibleSofviArchive = sofviArchive.filter(item => !item.hidden);
+        const releasedSofviArchive = visibleSofviArchive.filter(i => !i.comingSoon);
         let currentModalIndex = 0;
 
-        // ヒーロー背景スライドショー初期化
+        // いいね機能（1人1回のみ・取り消し不可／localStorageでブラウザに保存）
+        const LIKE_STORAGE_KEY = 'p9toys_archive_likes_v1';
+
+        function getLikeStore() {
+            try {
+                return JSON.parse(localStorage.getItem(LIKE_STORAGE_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLikeStore(store) {
+            try {
+                localStorage.setItem(LIKE_STORAGE_KEY, JSON.stringify(store));
+            } catch (e) {}
+        }
+
+        function hasUserLiked(id) {
+            const store = getLikeStore();
+            return Boolean(store[id] && store[id].liked);
+        }
+
+        function getLikeCount(id) {
+            const store = getLikeStore();
+            return (store[id] && typeof store[id].count === 'number') ? store[id].count : 0;
+        }
+
+        function likeArchiveItem(id, event) {
+            if (event) event.stopPropagation();
+            if (hasUserLiked(id)) return; // すでにいいね済みなら何もしない（取り消し不可）
+
+            const item = sofviArchive.find(i => i.id === id);
+            const itemName = item ? `${item.char} #${item.displayNo} ${item.color}` : '';
+
+            const store = getLikeStore();
+            const currentCount = (store[id] && typeof store[id].count === 'number') ? store[id].count : 0;
+            store[id] = { liked: true, count: currentCount + 1 };
+            saveLikeStore(store);
+
+            // スプレッドシート（Likeシート）へ送信してカウントアップ
+            const params = new URLSearchParams({ action: 'like', id: String(id), name: itemName });
+            fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`, { mode: 'no-cors' }).catch(() => {});
+
+            // 一覧のボタン表示を更新
+            const activeFilterBtn = document.querySelector('.filter-btn.active');
+            const currentFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+            renderCatalog(currentFilter);
+
+            // 詳細モーダルが開いている場合はモーダル側も同期
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal && !detailModal.classList.contains('hidden')) {
+                updateModalLikeUI(id);
+            }
+        }
+
+        // ページ読み込み時にスプレッドシート（Likeシート）から最新のいいね数を取得して反映
+        async function fetchLikesFromGAS() {
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getLikes`);
+                const data = await res.json();
+                if (data && data.status === 'ok' && data.likes) {
+                    const store = getLikeStore();
+                    Object.keys(data.likes).forEach(id => {
+                        const prev = store[id] || {};
+                        store[id] = {
+                            liked: Boolean(prev.liked),
+                            count: Number(data.likes[id]) || 0
+                        };
+                    });
+                    saveLikeStore(store);
+
+                    const activeFilterBtn = document.querySelector('.filter-btn.active');
+                    const currentFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+                    renderCatalog(currentFilter);
+
+                    const detailModal = document.getElementById('detail-modal');
+                    if (detailModal && !detailModal.classList.contains('hidden')) {
+                        const item = releasedSofviArchive[currentModalIndex];
+                        if (item) updateModalLikeUI(item.id);
+                    }
+                }
+            } catch (e) {
+                // 取得失敗時はlocalStorageの値をそのまま使用
+            }
+        }
+
+        function updateModalLikeUI(id) {
+            const btn = document.getElementById('modal-like-btn');
+            const icon = document.getElementById('modal-like-icon');
+            const text = document.getElementById('modal-like-text');
+            const countEl = document.getElementById('modal-like-count');
+            if (!btn || !icon || !text || !countEl) return;
+
+            const liked = hasUserLiked(id);
+            const count = getLikeCount(id);
+            countEl.textContent = count;
+
+            if (liked) {
+                btn.disabled = true;
+                btn.className = 'w-full py-3 px-4 rounded-xl bg-rose-500/20 border border-rose-500/60 text-rose-300 font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 cursor-default';
+                icon.setAttribute('fill', 'currentColor');
+                text.textContent = 'LIKED';
+            } else {
+                btn.disabled = false;
+                btn.className = 'w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-rose-500/20 border border-white/[0.12] hover:border-rose-500/50 text-zinc-200 hover:text-rose-300 font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer';
+                icon.setAttribute('fill', 'none');
+                text.textContent = 'LIKE';
+            }
+        }
+
+        function handleModalLike() {
+            const item = releasedSofviArchive[currentModalIndex];
+            if (!item) return;
+            likeArchiveItem(item.id);
+        }
+
+        function shareOnX(id, event) {
+            if (event) event.stopPropagation();
+            const item = sofviArchive.find(i => i.id === id);
+            if (!item) return;
+            const text = `${item.char} #${item.displayNo} — ${item.color} | AMABIE-CHAN & YOGEN-CHAN Official Sofvi Archive @p9toys #p9toys`;
+            const url = window.location.href;
+            const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+            window.open(intentUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleModalXShare() {
+            const item = releasedSofviArchive[currentModalIndex];
+            if (!item) return;
+            shareOnX(item.id);
+        }
+
         function initHeroSlideshow() {
             const slideA = document.getElementById('hero-slide-a');
             const slideB = document.getElementById('hero-slide-b');
             if (!slideA || !slideB || heroSlides.length <= 1) return;
-
             let idx = 0;
             let showingA = true;
-
             setInterval(() => {
                 idx = (idx + 1) % heroSlides.length;
                 if (showingA) {
@@ -1063,71 +1238,6 @@
             }, 3500);
         }
 
-        // エントリーフォームサムネイル自動スライドショー＆外周ビーム色連動初期化
-        function initLotteryThumbSlideshow() {
-            const slideA = document.getElementById('news-lottery-slide-a');
-            const slideB = document.getElementById('news-lottery-slide-b');
-            const badgeEl = document.getElementById('news-lottery-slide-badge');
-            const dot0 = document.getElementById('news-lottery-dot-0');
-            const dot1 = document.getElementById('news-lottery-dot-1');
-            const cardEl = document.getElementById('news-lottery-card');
-            const ambientGlowEl = document.getElementById('news-lottery-ambient-glow');
-            if (!slideA || !slideB || lotteryThumbSlides.length === 0) return;
-
-            const applySlideBeamTheme = (slide) => {
-                if (cardEl && slide.beamMain) {
-                    cardEl.style.setProperty('--beam-base', slide.beamBase);
-                    cardEl.style.setProperty('--beam-main', slide.beamMain);
-                    cardEl.style.setProperty('--beam-glow', slide.beamGlow);
-                    cardEl.style.boxShadow = slide.cardShadow;
-                    cardEl.style.borderColor = slide.cardBorder;
-                }
-                if (ambientGlowEl && slide.glowBg) {
-                    ambientGlowEl.style.backgroundColor = slide.glowBg;
-                }
-            };
-
-            let idx = 0;
-            let showingA = true;
-            applySlideBeamTheme(lotteryThumbSlides[0]);
-            if (dot0 && dot1) {
-                dot0.style.backgroundColor = lotteryThumbSlides[0].beamMain;
-                dot1.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
-            }
-
-            if (lotteryThumbSlides.length <= 1) return;
-
-            setInterval(() => {
-                idx = (idx + 1) % lotteryThumbSlides.length;
-                const nextSlide = lotteryThumbSlides[idx];
-
-                if (showingA) {
-                    slideB.src = nextSlide.url;
-                    slideB.classList.remove('opacity-0');
-                    slideB.classList.add('opacity-100');
-                    slideA.classList.remove('opacity-100');
-                    slideA.classList.add('opacity-0');
-                } else {
-                    slideA.src = nextSlide.url;
-                    slideA.classList.remove('opacity-0');
-                    slideA.classList.add('opacity-100');
-                    slideB.classList.remove('opacity-100');
-                    slideB.classList.add('opacity-0');
-                }
-
-                applySlideBeamTheme(nextSlide);
-
-                if (badgeEl) badgeEl.textContent = nextSlide.badge;
-                if (dot0 && dot1) {
-                    dot0.style.backgroundColor = idx === 0 ? nextSlide.beamMain : 'rgba(255, 255, 255, 0.3)';
-                    dot1.style.backgroundColor = idx === 1 ? nextSlide.beamMain : 'rgba(255, 255, 255, 0.3)';
-                }
-
-                showingA = !showingA;
-            }, 3200);
-        }
-
-        // 流れるトップビュー・マーキー生成
         function initMarquee() {
             const row1 = document.getElementById('marquee-row-1');
             const row2 = document.getElementById('marquee-row-2');
@@ -1136,13 +1246,12 @@
             const createThumb = (item) => {
                 if (item.comingSoon) {
                     return `
-                        <div class="relative w-32 h-32 sm:w-44 sm:h-44 rounded-2xl bg-charcoal/90 border border-white/[0.08] p-3 flex flex-col items-center justify-center overflow-hidden flex-shrink-0 select-none">
-                            <div class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center mb-2 text-zinc-500">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                </svg>
+                        <div class="relative w-32 h-32 sm:w-44 sm:h-44 rounded-2xl bg-charcoal/90 border border-white/[0.08] p-3 flex flex-col items-center justify-center overflow-hidden flex-shrink-0 select-none cursor-default">
+                            <img src="${item.img}" alt="${item.char} #${item.displayNo}" draggable="false" class="w-full h-full object-contain opacity-65">
+                            <div class="absolute inset-0 bg-black/55 backdrop-blur-[1px] flex flex-col items-center justify-center p-2">
+                                <span class="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/80 border border-white/15 text-zinc-200 tracking-widest uppercase">COMING SOON</span>
                             </div>
-                            <span class="font-mono text-[10px] sm:text-xs font-bold tracking-widest uppercase text-zinc-400">COMING SOON</span>
+                            <span class="absolute top-2 left-2 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/80 border border-white/15 text-zinc-300">${item.char} #${item.displayNo}</span>
                         </div>
                     `;
                 }
@@ -1156,13 +1265,11 @@
             };
 
             const orderedHtml = visibleSofviArchive.map(createThumb).join('');
-            const halfBlock = orderedHtml.repeat(3);
-
+            const halfBlock = orderedHtml.repeat(4);
             row1.innerHTML = halfBlock + halfBlock;
             row2.innerHTML = halfBlock + halfBlock;
         }
 
-        // カタログ一覧レンダリング（黒系テーマ）
         function renderCatalog(filter) {
             const container = document.getElementById('catalog-container');
             const countLabel = document.getElementById('archive-count-label');
@@ -1170,55 +1277,37 @@
 
             const filtered = visibleSofviArchive.filter(item => {
                 if (filter === 'all') return true;
-                if (filter.startsWith('char:')) {
-                    return item.char === filter.split(':')[1];
-                }
+                if (filter.startsWith('char:')) return item.char === filter.split(':')[1];
                 return item.category === filter;
             });
 
-            if (countLabel) {
-                countLabel.textContent = `(${filtered.length})`;
-            }
+            if (countLabel) countLabel.textContent = `(${filtered.length})`;
 
             container.innerHTML = filtered.map(item => {
                 if (item.comingSoon) {
                     return `
-                        <article class="sofubi-card relative rounded-3xl bg-charcoal/80 border border-white/[0.06] overflow-hidden flex flex-col select-none">
+                        <article class="sofubi-card relative rounded-3xl bg-charcoal/80 border border-white/[0.06] overflow-hidden flex flex-col select-none cursor-default">
                             <div class="relative aspect-square bg-[#080707] p-6 flex flex-col items-center justify-center overflow-hidden">
-                                <div class="absolute top-4 left-4 right-4 z-[2] flex items-center justify-between">
-                                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-400">
-                                        #${item.displayNo}
-                                    </span>
-                                    <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.05] text-zinc-400 border border-white/10 uppercase">
-                                        COMING SOON
-                                    </span>
+                                <div class="absolute top-4 left-4 right-4 z-[3] flex items-center justify-between">
+                                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-zinc-400">#${item.displayNo}</span>
+                                    <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.05] text-zinc-400 border border-white/10 uppercase">COMING SOON</span>
                                 </div>
-
-                                <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-3 text-zinc-500">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                    </svg>
+                                <img src="${item.img}" alt="${item.char} #${item.displayNo}" draggable="false" class="w-full h-full object-contain opacity-75 drop-shadow-[0_16px_26px_rgba(0,0,0,0.9)]">
+                                <div class="absolute inset-0 z-[2] bg-black/50 backdrop-blur-[1px] flex flex-col items-center justify-center p-4" oncontextmenu="return false;">
+                                    <div class="px-4 py-2 rounded-full bg-black/80 border border-white/20 shadow-lg">
+                                        <p class="font-mono text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-white">COMING SOON</p>
+                                    </div>
                                 </div>
-                                <p class="font-mono text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-zinc-300">
-                                    COMING SOON
-                                </p>
-                                <p class="font-mono text-[10px] text-zinc-500 mt-1">
-                                    UNRELEASED EDITION
-                                </p>
                             </div>
-
                             <div class="p-5 flex-1 flex flex-col justify-between bg-surface/40">
                                 <div>
                                     <div class="flex items-center justify-between gap-2 mb-1">
                                         <span class="font-mono text-[11px] text-zinc-500 font-semibold tracking-wider uppercase">${item.char} #${Number(item.displayNo)}</span>
                                         <span class="font-mono text-[10px] text-zinc-600">???</span>
                                     </div>
-                                    <h3 class="font-mono font-bold text-base sm:text-lg text-zinc-400 line-clamp-1">
-                                        COMING SOON
-                                    </h3>
+                                    <h3 class="font-mono font-bold text-base sm:text-lg text-zinc-400 line-clamp-1">${item.color}</h3>
                                 </div>
-                                <div class="mt-4 pt-3 border-t border-white/[0.05] flex items-center justify-between font-mono text-[11px] text-zinc-600">
-                                    <span>EDITION: TBA</span>
+                                <div class="mt-4 pt-3 border-t border-white/[0.05] flex items-center justify-end font-mono text-[11px] text-zinc-600">
                                     <span>LOCKED</span>
                                 </div>
                             </div>
@@ -1231,17 +1320,11 @@
                         <div class="relative aspect-square bg-[#090707] p-6 flex items-center justify-center overflow-hidden">
                             <img src="${item.img}" alt="${item.char} #${item.displayNo}" draggable="false" class="w-full h-full object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:scale-110">
                             <div class="absolute inset-0 z-[1]" oncontextmenu="return false;"></div>
-                            
                             <div class="absolute top-4 left-4 right-4 z-[2] flex items-center justify-between">
-                                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-accent/25 backdrop-blur-md border border-accent/70 text-sky-200 shadow-[0_0_12px_rgba(14,165,233,0.3)]">
-                                    #${item.displayNo}
-                                </span>
-                                <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full ${item.category === 'Limited' ? 'bg-accent/20 text-sky-200 border border-accent/40' : 'bg-white/[0.06] text-zinc-300 border border-white/10'} uppercase">
-                                    ${item.category}
-                                </span>
+                                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-accent/25 backdrop-blur-md border border-accent/70 text-sky-200 shadow-[0_0_12px_rgba(14,165,233,0.3)]">#${item.displayNo}</span>
+                                <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.06] text-zinc-300 border border-white/10 uppercase">${item.category}</span>
                             </div>
                         </div>
-
                         <div class="p-5 flex-1 flex flex-col justify-between bg-surface/60 border-t border-accent/20">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-1">
@@ -1250,13 +1333,31 @@
                                         ${item.colors.map(c => `<span class="w-2.5 h-2.5 rounded-full border border-white/20" style="background-color:${c}"></span>`).join('')}
                                     </div>
                                 </div>
-                                <h3 class="font-mono font-bold text-base sm:text-lg text-white group-hover:text-accent transition-colors line-clamp-1">
-                                    ${item.color}
-                                </h3>
+                                <h3 class="font-mono font-bold text-base sm:text-lg text-white group-hover:text-accent transition-colors line-clamp-1">${item.color}</h3>
                             </div>
-                            <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between font-mono text-[11px] text-zinc-400">
-                                <span>EDITION: ${item.edition}</span>
-                                <span class="text-accent font-semibold group-hover:translate-x-1 transition-transform">VIEW →</span>
+                            <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-end font-mono text-[11px] text-zinc-400">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button"
+                                            onclick="likeArchiveItem(${item.id}, event)"
+                                            ${hasUserLiked(item.id) ? 'disabled' : ''}
+                                            aria-label="Like ${item.char} #${item.displayNo}"
+                                            class="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[10px] font-bold transition-all ${hasUserLiked(item.id) ? 'bg-rose-500/20 border-rose-500/60 text-rose-300 cursor-default' : 'bg-white/[0.04] hover:bg-rose-500/20 border-white/15 hover:border-rose-500/50 text-zinc-300 hover:text-rose-300 cursor-pointer'}">
+                                        <svg class="w-3 h-3" fill="${hasUserLiked(item.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                        </svg>
+                                        <span>${getLikeCount(item.id)}</span>
+                                    </button>
+                                    <button type="button"
+                                            onclick="shareOnX(${item.id}, event)"
+                                            aria-label="Repost ${item.char} #${item.displayNo} on X"
+                                            title="Share / Repost on X"
+                                            class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.15] hover:border-white/40 text-zinc-300 hover:text-white transition-all cursor-pointer">
+                                        <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                                        </svg>
+                                    </button>
+                                    <span class="text-accent font-semibold group-hover:translate-x-1 transition-transform ml-1">VIEW →</span>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -1264,187 +1365,59 @@
             }).join('');
         }
 
-        // 詳細モーダル制御
-        const releasedSofviArchive = visibleSofviArchive.filter(i => !i.comingSoon);
-
         function openModal(id) {
             const index = releasedSofviArchive.findIndex(i => i.id === id);
             if (index === -1) return;
             currentModalIndex = index;
             updateModalContent();
-
-            const modal = document.getElementById('detail-modal');
-            modal.classList.remove('hidden');
+            document.getElementById('detail-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
         function updateModalContent() {
             const item = releasedSofviArchive[currentModalIndex];
             if (!item) return;
-
-            const navButtons = document.getElementById('modal-nav-buttons');
-            if (navButtons) navButtons.classList.remove('hidden');
-
             document.getElementById('modal-img').src = item.img;
             document.getElementById('modal-num-badge').textContent = `#${item.displayNo}`;
             document.getElementById('modal-char').textContent = `${item.char} #${Number(item.displayNo)}`;
             document.getElementById('modal-color').textContent = item.color;
             document.getElementById('modal-desc').textContent = item.desc;
-            document.getElementById('modal-spec-no').textContent = `NO. ${item.displayNo.padStart(3, '0')}`;
+            const specName = document.getElementById('modal-spec-name');
+            if (specName) specName.textContent = `${item.char} #${item.displayNo} ${item.color}`;
             document.getElementById('modal-spec-char').textContent = item.char;
             document.getElementById('modal-spec-color').textContent = item.color;
-            document.getElementById('modal-spec-edition').textContent = item.edition;
-
-            const catEl = document.getElementById('modal-spec-category');
-            catEl.textContent = item.category;
-            catEl.className = `font-semibold uppercase ${item.category === 'Limited' ? 'text-accent' : 'text-zinc-200'}`;
-
-            const swatchesEl = document.getElementById('modal-swatches');
-            swatchesEl.innerHTML = item.colors.map(c => {
-                let label = c;
-                if (c === 'rgba(255, 255, 255, 0.25)') label = 'CLEAR';
-                else if (c === 'rgba(22, 163, 74, 0.72)') label = 'CLEAR GREEN';
-                else if (c === 'rgba(225, 29, 72, 0.72)') label = 'CLEAR RED';
-                else if (c === '#CBD5E1') label = 'SILVER';
-                return `
+            document.getElementById('modal-spec-year').textContent = item.year;
+            document.getElementById('modal-spec-category').textContent = item.category;
+            document.getElementById('modal-swatches').innerHTML = item.colors.map(c => `
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[10px] text-zinc-300">
                     <span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background-color:${c}"></span>
-                    ${label}
                 </span>
-            `;
-            }).join('');
+            `).join('');
+            updateModalLikeUI(item.id);
         }
 
         function closeModal() {
-            const modal = document.getElementById('detail-modal');
-            modal.classList.add('hidden');
+            document.getElementById('detail-modal').classList.add('hidden');
             document.body.style.overflow = '';
         }
 
-        // 抽選モーダル制御
-        let lotteryGalleryImages = [];
-        let lotteryCurrentImgIdx = 0;
-
-        function updateLotteryGalleryUI() {
-            const imgEl = document.getElementById('lottery-item-img');
-            const shieldEl = document.getElementById('lottery-img-shield');
-            const notesEl = document.getElementById('lottery-notes-slide');
-            const counterEl = document.getElementById('lottery-img-counter');
-            const thumbsContainer = document.getElementById('lottery-thumbs-container');
-
-            const currentSlide = lotteryGalleryImages[lotteryCurrentImgIdx];
-            if (currentSlide) {
-                if (currentSlide.type === 'notes') {
-                    if (imgEl) imgEl.classList.add('hidden');
-                    if (shieldEl) shieldEl.classList.add('hidden');
-                    if (notesEl) notesEl.classList.remove('hidden');
-                } else {
-                    if (notesEl) notesEl.classList.add('hidden');
-                    if (imgEl) {
-                        imgEl.src = currentSlide.url;
-                        imgEl.classList.remove('hidden');
-                    }
-                    if (shieldEl) shieldEl.classList.remove('hidden');
-                }
+        function openLotteryModal() {
+            const now = Date.now();
+            if (now < YOGEN02_START_JST || now > YOGEN02_END_JST) {
+                return;
             }
-
-            if (counterEl) {
-                counterEl.textContent = `${lotteryCurrentImgIdx + 1} / ${lotteryGalleryImages.length}`;
-            }
-            if (thumbsContainer) {
-                thumbsContainer.innerHTML = lotteryGalleryImages.map((slideObj, idx) => {
-                    const isActive = idx === lotteryCurrentImgIdx;
-                    if (slideObj.type === 'notes') {
-                        return `
-                            <button type="button" onclick="selectLotteryImage(${idx})"
-                                    class="relative w-14 h-14 rounded-xl bg-charcoal p-1.5 border transition-all overflow-hidden flex flex-col items-center justify-center gap-0.5 ${isActive ? 'border-accent ring-2 ring-accent/40 scale-105 text-white' : 'border-white/10 opacity-60 hover:opacity-100 text-zinc-400'}">
-                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                </svg>
-                                <span class="font-mono text-[8px] font-bold tracking-wider uppercase">
-                                    03 INFO
-                                </span>
-                            </button>
-                        `;
-                    }
-                    return `
-                        <button type="button" onclick="selectLotteryImage(${idx})"
-                                class="relative w-14 h-14 rounded-xl bg-charcoal p-1.5 border transition-all overflow-hidden ${isActive ? 'border-accent ring-2 ring-accent/40 scale-105' : 'border-white/10 opacity-60 hover:opacity-100'}">
-                            <img src="${slideObj.url}" alt="${slideObj.label}" draggable="false" class="w-full h-full object-contain">
-                            <span class="absolute bottom-0.5 inset-x-0 text-center font-mono text-[8px] leading-none text-zinc-300 bg-black/60 py-0.5">
-                                ${slideObj.label}
-                            </span>
-                        </button>
-                    `;
-                }).join('');
-            }
-        }
-
-        function selectLotteryImage(index) {
-            if (!lotteryGalleryImages.length) return;
-            lotteryCurrentImgIdx = (index + lotteryGalleryImages.length) % lotteryGalleryImages.length;
-            updateLotteryGalleryUI();
-        }
-
-        function switchNotesLang(lang) {
-            ['ja', 'en', 'zh'].forEach(code => {
-                const btn = document.getElementById(`notes-lang-btn-${code}`);
-                const content = document.getElementById(`notes-content-${code}`);
-                if (!btn || !content) return;
-
-                if (code === lang) {
-                    btn.classList.remove('bg-white/[0.06]', 'text-zinc-400', 'hover:text-white');
-                    btn.classList.add('bg-accent', 'text-white');
-                    content.classList.remove('hidden');
-                } else {
-                    btn.classList.remove('bg-accent', 'text-white');
-                    btn.classList.add('bg-white/[0.06]', 'text-zinc-400', 'hover:text-white');
-                    content.classList.add('hidden');
-                }
-            });
-            const notesContainer = document.getElementById('lottery-notes-slide');
-            if (notesContainer) notesContainer.scrollTop = 0;
-        }
-
-        function openLotteryModal(id, price, limitText) {
-            const item = sofviArchive.find(i => i.id === id) || sofviArchive[0];
-            const modal = document.getElementById('lottery-modal');
-            const formView = document.getElementById('lottery-form-view');
-            const successView = document.getElementById('lottery-success-view');
-            const closedView = document.getElementById('lottery-closed-view');
-
-            const checkedBoxes = document.querySelectorAll('#lottery-entry-form .desired-item-checkbox:checked');
-            const selectedNames = Array.from(checkedBoxes).map(cb => cb.value).join(' / ');
-            document.getElementById('lottery-hidden-target').value = selectedNames || `${item.char} #${item.id} — ${item.color}`;
-
-            lotteryGalleryImages = [
-                { type: "image", label: "01", url: item.img },
-                { type: "image", label: "02", url: "https://storage.googleapis.com/studio-design-asset-files/projects/NxqgD4Ema1/s-3024x3024_v-frms_webp_020d97c9-5c0b-4568-ba24-4e13e330910d.jpg" },
-                { type: "notes", label: "03 INFO" }
-            ];
-            lotteryCurrentImgIdx = 0;
-            updateLotteryGalleryUI();
-
-            successView.classList.add('hidden');
-            if (isLotteryExpired()) {
-                formView.classList.add('hidden');
-                closedView.classList.remove('hidden');
-            } else {
-                closedView.classList.add('hidden');
-                formView.classList.remove('hidden');
-            }
-
-            modal.classList.remove('hidden');
+            document.getElementById('lottery-success-view').classList.add('hidden');
+            document.getElementById('lottery-form-view').classList.remove('hidden');
+            document.getElementById('lottery-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
         function closeLotteryModal() {
-            const modal = document.getElementById('lottery-modal');
-            modal.classList.add('hidden');
+            document.getElementById('lottery-modal').classList.add('hidden');
             document.body.style.overflow = '';
         }
 
-        // BGMプレーヤー
+        // BGMプレーヤー（Audio方式：アートワーク非表示＆一時停止位置の保持）
         function initChillBGM() {
             const toggleBtn = document.getElementById('bgm-toggle-btn');
             const nextBtn = document.getElementById('bgm-next-btn');
@@ -1455,230 +1428,125 @@
             let isPlaying = false;
             let trackIndex = 0;
             let audioEl = null;
-            let synth = null;
-            let padSynth = null;
-            let loop = null;
 
             const tracks = [
-                {
-                    title: "KYOMU",
-                    url: "https://raw.githubusercontent.com/p9toyssofvi/excamperz/main/bgm/kyomu.mp4",
-                    bpm: 78,
-                    chords: [
-                        ["F3", "A3", "C4", "E4"],
-                        ["E3", "G3", "B3", "D4"],
-                        ["D3", "F3", "A3", "C4"],
-                        ["C3", "E3", "G3", "B3"]
-                    ],
-                    melody: ["A4", "G4", "E4", "C4", "D4", "E4", "G4", "B3"]
-                },
-                {
-                    title: "LEAVE TOKYO",
-                    url: "https://raw.githubusercontent.com/p9toyssofvi/excamperz/main/bgm/leave_tokyo.mp4",
-                    bpm: 84,
-                    chords: [
-                        ["D3", "F#3", "A3", "C#4"],
-                        ["B2", "D3", "F#3", "A3"],
-                        ["G2", "B2", "D3", "F#3"],
-                        ["A2", "C#3", "E3", "G3"]
-                    ],
-                    melody: ["F#4", "A4", "B4", "A4", "F#4", "E4", "D4", "E4"]
-                }
+                { title: "KYOMU", url: "https://raw.githubusercontent.com/p9toyssofvi/excamperz/main/bgm/kyomu.mp4" },
+                { title: "LEAVE TOKYO", url: "https://raw.githubusercontent.com/p9toyssofvi/excamperz/main/bgm/leave_tokyo.mp4" }
             ];
 
             const updateUI = () => {
-                if (isPlaying) {
-                    statusText.textContent = tracks[trackIndex].title;
-                    eqBars.forEach(b => b.classList.add('eq-bar-playing'));
-                } else {
-                    statusText.textContent = "BGM OFF";
-                    eqBars.forEach(b => b.classList.remove('eq-bar-playing'));
-                }
+                if (statusText) statusText.textContent = isPlaying ? tracks[trackIndex].title : "BGM OFF";
+                eqBars.forEach(b => b.classList.toggle('eq-bar-playing', isPlaying));
             };
 
-            const stopCurrentAudio = () => {
+            const loadAndPlay = async (index) => {
                 if (audioEl) {
                     audioEl.pause();
-                    audioEl.src = "";
-                    audioEl = null;
                 }
-                if (loop) {
-                    loop.dispose();
-                    loop = null;
-                }
-                if (typeof Tone !== 'undefined') {
-                    Tone.Transport.stop();
-                }
-            };
-
-            const playTrack = async (index) => {
-                stopCurrentAudio();
                 trackIndex = index;
-                const currentTrack = tracks[trackIndex];
+                audioEl = new Audio(tracks[trackIndex].url);
+                audioEl.volume = 0.65;
+                audioEl.addEventListener('ended', () => loadAndPlay((trackIndex + 1) % tracks.length));
+                try {
+                    await audioEl.play();
+                    isPlaying = true;
+                } catch (e) {
+                    isPlaying = false;
+                }
+                updateUI();
+            };
 
-                if (currentTrack.url) {
+            toggleBtn.addEventListener('click', async () => {
+                if (isPlaying && audioEl) {
+                    audioEl.pause();
+                    isPlaying = false;
+                    updateUI();
+                } else if (audioEl) {
                     try {
-                        const mediaEl = document.createElement('video');
-                        mediaEl.src = currentTrack.url;
-                        mediaEl.playsInline = true;
-                        mediaEl.preload = 'auto';
-                        mediaEl.volume = 0.65;
-                        mediaEl.addEventListener('ended', () => {
-                            playTrack((trackIndex + 1) % tracks.length);
-                        });
-                        audioEl = mediaEl;
-                        await mediaEl.play();
+                        await audioEl.play();
                         isPlaying = true;
-                        updateUI();
-                        return;
                     } catch (e) {
-                        audioEl = null;
+                        isPlaying = false;
                     }
-                }
-
-                if (typeof Tone === 'undefined') return;
-                await Tone.start();
-
-                if (!synth) {
-                    const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
-                    const filter = new Tone.Filter(1800, "lowpass").connect(reverb);
-
-                    padSynth = new Tone.PolySynth(Tone.Synth, {
-                        oscillator: { type: "triangle" },
-                        envelope: { attack: 0.3, decay: 0.8, sustain: 0.5, release: 2.2 }
-                    }).connect(filter);
-                    padSynth.volume.value = -16;
-
-                    synth = new Tone.Synth({
-                        oscillator: { type: "sine" },
-                        envelope: { attack: 0.08, decay: 0.5, sustain: 0.2, release: 1.5 }
-                    }).connect(reverb);
-                    synth.volume.value = -14;
-                }
-
-                Tone.Transport.bpm.value = currentTrack.bpm || 80;
-                let step = 0;
-
-                loop = new Tone.Loop((time) => {
-                    if (step % 2 === 0 && currentTrack.chords) {
-                        const chord = currentTrack.chords[Math.floor(step / 2) % currentTrack.chords.length];
-                        padSynth.triggerAttackRelease(chord, "1m", time);
-                    }
-                    if (currentTrack.melody) {
-                        const note = currentTrack.melody[step % currentTrack.melody.length];
-                        synth.triggerAttackRelease(note, "4n", time);
-                    }
-                    step++;
-
-                    if (step >= 64) {
-                        setTimeout(() => {
-                            if (isPlaying) playTrack((trackIndex + 1) % tracks.length);
-                        }, 100);
-                    }
-                }, "2n").start(0);
-
-                Tone.Transport.start();
-                isPlaying = true;
-                updateUI();
-            };
-
-            const stopMusic = () => {
-                stopCurrentAudio();
-                isPlaying = false;
-                updateUI();
-            };
-
-            toggleBtn.addEventListener('click', () => {
-                if (isPlaying) {
-                    stopMusic();
+                    updateUI();
                 } else {
-                    playTrack(trackIndex);
+                    loadAndPlay(trackIndex);
                 }
             });
 
             if (nextBtn) {
-                nextBtn.addEventListener('click', () => {
-                    const nextIndex = (trackIndex + 1) % tracks.length;
-                    playTrack(nextIndex);
-                });
+                nextBtn.addEventListener('click', () => loadAndPlay((trackIndex + 1) % tracks.length));
+            }
+        }
+
+        // Yogen-chan No.02 Mechanical 抽選カウントダウン（JST基準：2027/1/1 00:00 - 1/6 23:59）
+        const YOGEN02_START_JST = new Date('2027-01-01T00:00:00+09:00').getTime();
+        const YOGEN02_END_JST   = new Date('2027-01-06T23:59:59+09:00').getTime();
+
+        function updateYogen02Countdown() {
+            const labelEl = document.getElementById('yogen02-countdown-label');
+            const textEl = document.getElementById('yogen02-countdown-text');
+            const btn = document.getElementById('yogen02-entry-btn');
+            const btnLabel = document.getElementById('yogen02-entry-btn-label');
+            const btnIcon = document.getElementById('yogen02-entry-btn-icon');
+            if (!textEl || !labelEl) return;
+
+            const now = Date.now();
+            const pad = (n) => String(n).padStart(2, '0');
+            const formatDiff = (ms) => {
+                const days = Math.floor(ms / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((ms / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((ms / (1000 * 60)) % 60);
+                const secs = Math.floor((ms / 1000) % 60);
+                return days > 0 ? `${days}日 ${pad(hours)}:${pad(mins)}:${pad(secs)}` : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+            };
+
+            if (now < YOGEN02_START_JST) {
+                labelEl.textContent = 'STARTS IN (JST)';
+                textEl.textContent = formatDiff(YOGEN02_START_JST - now);
+                textEl.className = 'text-sky-300 font-bold tracking-wider';
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-accent', 'hover:bg-sky-600', 'shadow-accent/25');
+                    btn.classList.add('bg-zinc-800', 'text-zinc-400', 'cursor-not-allowed');
+                }
+                if (btnLabel) btnLabel.textContent = '開催前 / COMING SOON';
+                if (btnIcon) btnIcon.classList.add('hidden');
+            } else if (now <= YOGEN02_END_JST) {
+                labelEl.textContent = 'TIME LEFT (JST)';
+                textEl.textContent = formatDiff(YOGEN02_END_JST - now);
+                textEl.className = 'text-accent font-bold tracking-wider';
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('bg-zinc-800', 'text-zinc-400', 'text-zinc-500', 'cursor-not-allowed');
+                    btn.classList.add('bg-accent', 'hover:bg-sky-600', 'shadow-accent/25');
+                }
+                if (btnLabel) btnLabel.textContent = '抽選エントリーフォームへ';
+                if (btnIcon) btnIcon.classList.remove('hidden');
+            } else {
+                labelEl.textContent = 'STATUS (JST)';
+                textEl.textContent = '受付終了 / CLOSED';
+                textEl.className = 'text-zinc-500 font-bold tracking-wider';
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-accent', 'hover:bg-sky-600', 'shadow-accent/25');
+                    btn.classList.add('bg-zinc-800', 'text-zinc-500', 'cursor-not-allowed');
+                }
+                if (btnLabel) btnLabel.textContent = '受付終了 / ENTRY CLOSED';
+                if (btnIcon) btnIcon.classList.add('hidden');
             }
         }
 
         // DOM初期化＆イベント登録
         window.addEventListener('DOMContentLoaded', () => {
             initHeroSlideshow();
-            initLotteryThumbSlideshow();
             initMarquee();
             renderCatalog('all');
+            fetchLikesFromGAS();
             initChillBGM();
+            updateYogen02Countdown();
+            setInterval(updateYogen02Countdown, 1000);
 
-            const syncDeadlineLabels = () => {
-                const d = new Date(LOTTERY_DEADLINE);
-                const jst = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
-                const mm = String(jst.getMonth() + 1).padStart(2, '0');
-                const dd = String(jst.getDate()).padStart(2, '0');
-                const hh = String(jst.getHours()).padStart(2, '0');
-                const min = String(jst.getMinutes()).padStart(2, '0');
-
-                const cardDeadlineEl = document.getElementById('lottery-deadline-display');
-                if (cardDeadlineEl) {
-                    cardDeadlineEl.textContent = `〜 ${mm}.${dd} ${hh}:${min}`;
-                }
-                const modalPeriodEl = document.getElementById('lottery-target-title');
-                if (modalPeriodEl) {
-                    modalPeriodEl.textContent = `ENTRY PERIOD: ${LOTTERY_START_DATE} — ${mm}.${dd} ${hh}:${min}`;
-                }
-            };
-            syncDeadlineLabels();
-
-            const updateLotteryTimer = () => {
-                const countdownEl = document.getElementById('lottery-countdown-text');
-                const openBtn = document.getElementById('news-lottery-open-btn');
-                const btnLabel = document.getElementById('news-lottery-btn-label');
-                const btnIcon = document.getElementById('news-lottery-btn-icon');
-                const cardEl = document.querySelector('.lottery-glow-card');
-
-                const diff = new Date(LOTTERY_DEADLINE).getTime() - Date.now();
-
-                if (diff <= 0) {
-                    if (countdownEl) {
-                        countdownEl.textContent = "受付終了 / CLOSED";
-                        countdownEl.classList.remove('text-accent');
-                        countdownEl.classList.add('text-zinc-500');
-                    }
-                    if (openBtn) {
-                        openBtn.disabled = true;
-                        openBtn.classList.remove('bg-accent', 'hover:bg-sky-600', 'shadow-accent/25');
-                        openBtn.classList.add('bg-zinc-800', 'text-zinc-500', 'cursor-not-allowed');
-                    }
-                    if (btnLabel) {
-                        btnLabel.textContent = "受付終了 / ENTRY CLOSED";
-                    }
-                    if (btnIcon) {
-                        btnIcon.classList.add('hidden');
-                    }
-                    if (cardEl) {
-                        cardEl.classList.remove('lottery-glow-card');
-                    }
-                    return;
-                }
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const mins = Math.floor((diff / (1000 * 60)) % 60);
-                const secs = Math.floor((diff / 1000) % 60);
-
-                const pad = (n) => String(n).padStart(2, '0');
-                if (countdownEl) {
-                    countdownEl.textContent = days > 0
-                        ? `${days}日 ${pad(hours)}:${pad(mins)}:${pad(secs)}`
-                        : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
-                }
-            };
-            updateLotteryTimer();
-            setInterval(updateLotteryTimer, 1000);
-
-            // フィルターボタンイベント（黒系テーマ）
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1709,114 +1577,47 @@
             document.getElementById('lottery-backdrop')?.addEventListener('click', (e) => {
                 if (e.target.id === 'lottery-backdrop') closeLotteryModal();
             });
-            document.getElementById('lottery-img-prev')?.addEventListener('click', () => {
-                selectLotteryImage(lotteryCurrentImgIdx - 1);
-            });
-            document.getElementById('lottery-img-next')?.addEventListener('click', () => {
-                selectLotteryImage(lotteryCurrentImgIdx + 1);
-            });
+
+            // 郵便番号からの住所自動入力
+            const postalInput = document.getElementById('lottery-postal-input');
+            const addressInput = document.getElementById('lottery-address-input');
+            let lastZip = '';
+            if (postalInput && addressInput) {
+                postalInput.addEventListener('input', async () => {
+                    const normalized = postalInput.value.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/[^0-9]/g, '');
+                    if (normalized.length === 7 && normalized !== lastZip) {
+                        lastZip = normalized;
+                        try {
+                            const res = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${normalized}`);
+                            const data = await res.json();
+                            if (data?.results?.length > 0) {
+                                const r = data.results[0];
+                                addressInput.value = `${r.address1}${r.address2}${r.address3}`;
+                            }
+                        } catch (e) {}
+                    }
+                });
+            }
 
             const lotteryForm = document.getElementById('lottery-entry-form');
             if (lotteryForm) {
-                const desiredCheckboxes = lotteryForm.querySelectorAll('.desired-item-checkbox');
-                const desiredErrorEl = document.getElementById('desired-item-error');
-                const hiddenTargetEl = document.getElementById('lottery-hidden-target');
-
-                const syncDesiredItems = () => {
-                    const selected = Array.from(desiredCheckboxes)
-                        .filter(cb => cb.checked)
-                        .map(cb => cb.value);
-                    if (hiddenTargetEl) {
-                        hiddenTargetEl.value = selected.join(' / ');
-                    }
-                    if (desiredErrorEl && selected.length > 0) {
-                        desiredErrorEl.classList.add('hidden');
-                    }
-                    return selected;
-                };
-
-                desiredCheckboxes.forEach(cb => cb.addEventListener('change', syncDesiredItems));
-
-                // 郵便番号（ハイフンなし7桁・ありどちらも対応）からの住所自動入力
-                const postalInput = document.getElementById('lottery-postal-input');
-                const addressInput = document.getElementById('lottery-address-input');
-                const postalStatus = document.getElementById('postal-lookup-status');
-                let lastSearchedZip = '';
-
-                if (postalInput && addressInput) {
-                    postalInput.addEventListener('input', async () => {
-                        // 全角数字を半角に変換し、ハイフンやスペースを除去して7桁抽出
-                        const normalized = postalInput.value
-                            .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-                            .replace(/[^0-9]/g, '');
-
-                        if (normalized.length === 7 && normalized !== lastSearchedZip) {
-                            lastSearchedZip = normalized;
-                            if (postalStatus) {
-                                postalStatus.textContent = '検索中...';
-                                postalStatus.classList.remove('hidden', 'text-red-400', 'text-emerald-400');
-                                postalStatus.classList.add('text-accent');
-                            }
-                            try {
-                                const res = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${normalized}`);
-                                const data = await res.json();
-                                if (data && data.results && data.results.length > 0) {
-                                    const r = data.results[0];
-                                    const autoAddr = `${r.address1}${r.address2}${r.address3}`;
-                                    addressInput.value = autoAddr;
-                                    addressInput.focus();
-                                    // カーソルを末尾に移動して番地をすぐ入力できるようにする
-                                    addressInput.setSelectionRange(autoAddr.length, autoAddr.length);
-                                    if (postalStatus) {
-                                        postalStatus.textContent = '自動入力完了 ✓';
-                                        postalStatus.classList.remove('text-accent');
-                                        postalStatus.classList.add('text-emerald-400');
-                                    }
-                                } else if (postalStatus) {
-                                    postalStatus.textContent = '該当なし';
-                                    postalStatus.classList.remove('text-accent');
-                                    postalStatus.classList.add('text-red-400');
-                                }
-                            } catch (err) {
-                                if (postalStatus) postalStatus.classList.add('hidden');
-                            }
-                        } else if (normalized.length < 7) {
-                            lastSearchedZip = '';
-                            if (postalStatus) postalStatus.classList.add('hidden');
-                        }
-                    });
-                }
-
                 lotteryForm.addEventListener('submit', (e) => {
-                    if (isLotteryExpired()) {
+                    const now = Date.now();
+                    if (now < YOGEN02_START_JST || now > YOGEN02_END_JST) {
                         e.preventDefault();
-                        document.getElementById('lottery-form-view').classList.add('hidden');
-                        document.getElementById('lottery-closed-view').classList.remove('hidden');
                         return;
                     }
-
-                    const selectedItems = syncDesiredItems();
-                    if (selectedItems.length === 0) {
-                        e.preventDefault();
-                        if (desiredErrorEl) desiredErrorEl.classList.remove('hidden');
-                        return;
-                    }
-
                     const submitBtn = document.getElementById('lottery-submit-btn');
                     if (submitBtn) {
                         submitBtn.disabled = true;
                         submitBtn.textContent = "送信中... / SENDING...";
                     }
 
-                    const formData = new FormData(lotteryForm);
-                    const params = new URLSearchParams(formData);
-                    fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`, { mode: 'no-cors' }).catch(() => {});
-
+                    // 重複記録を防ぐため、フォームのPOST送信（gas-hidden-iframe）のみ実行する
                     setTimeout(() => {
                         document.getElementById('lottery-form-view').classList.add('hidden');
                         document.getElementById('lottery-success-view').classList.remove('hidden');
                         lotteryForm.reset();
-                        syncDesiredItems();
                         if (submitBtn) {
                             submitBtn.disabled = false;
                             submitBtn.textContent = "エントリーを送信する / SUBMIT ENTRY";
