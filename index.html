@@ -808,21 +808,13 @@
                     </div>
 
                     <div class="space-y-3 mt-6 sm:mt-8 pt-4 border-t border-white/[0.08]">
-                        <div class="flex items-center gap-2.5">
-                            <button id="modal-like-btn" type="button" onclick="handleModalLike()" class="flex-1 py-3 px-4 rounded-xl border font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all">
-                                <svg id="modal-like-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                                </svg>
-                                <span id="modal-like-text">LIKE</span>
-                                <span id="modal-like-count" class="px-2 py-0.5 rounded-full bg-black/30">0</span>
-                            </button>
-                            <button id="modal-x-share-btn" type="button" onclick="handleModalXShare()" aria-label="Share on X" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.12] hover:border-white/40 text-zinc-200 hover:text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-                                </svg>
-                                <span>REPOST</span>
-                            </button>
-                        </div>
+                        <button id="modal-like-btn" type="button" onclick="handleModalLike()" class="w-full py-3 px-4 rounded-xl border font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all">
+                            <svg id="modal-like-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span id="modal-like-text">LIKE</span>
+                            <span id="modal-like-count" class="px-2 py-0.5 rounded-full bg-black/30">0</span>
+                        </button>
                         <div id="modal-nav-buttons" class="flex items-center justify-between gap-3">
                             <button id="prev-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">← PREV</button>
                             <button id="next-item" class="flex-1 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] font-mono text-xs text-zinc-300 flex items-center justify-center gap-2 transition-colors">NEXT →</button>
@@ -1197,32 +1189,6 @@
             likeArchiveItem(item.id);
         }
 
-        function shareOnX(id, event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-            const item = sofviArchive.find(i => i.id === id);
-            if (!item) return;
-            const shareUrl = 'https://yogebie.p9toys.com/';
-            const text = `${item.char} #${item.displayNo} — ${item.color} | AMABIE-CHAN & YOGEN-CHAN Official Sofvi Archive @p9toys #p9toys\n${shareUrl}`;
-            const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
-
-            const link = document.createElement('a');
-            link.href = intentUrl;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function handleModalXShare() {
-            const item = releasedSofviArchive[currentModalIndex];
-            if (!item) return;
-            shareOnX(item.id);
-        }
-
         function initHeroSlideshow() {
             const slideA = document.getElementById('hero-slide-a');
             const slideB = document.getElementById('hero-slide-b');
@@ -1356,15 +1322,6 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                                         </svg>
                                         <span>${getLikeCount(item.id)}</span>
-                                    </button>
-                                    <button type="button"
-                                            onclick="shareOnX(${item.id}, event)"
-                                            aria-label="Repost ${item.char} #${item.displayNo} on X"
-                                            title="Share / Repost on X"
-                                            class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.15] hover:border-white/40 text-zinc-300 hover:text-white transition-all cursor-pointer">
-                                        <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-                                        </svg>
                                     </button>
                                     <span class="text-accent font-semibold group-hover:translate-x-1 transition-transform ml-1">VIEW →</span>
                                 </div>
