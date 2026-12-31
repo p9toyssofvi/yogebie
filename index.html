@@ -1198,13 +1198,23 @@
         }
 
         function shareOnX(id, event) {
-            if (event) event.stopPropagation();
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
             const item = sofviArchive.find(i => i.id === id);
             if (!item) return;
-            const text = `${item.char} #${item.displayNo} — ${item.color} | AMABIE-CHAN & YOGEN-CHAN Official Sofvi Archive @p9toys #p9toys`;
-            const url = window.location.href;
-            const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-            window.open(intentUrl, '_blank', 'noopener,noreferrer');
+            const shareUrl = 'https://yogebie.p9toys.com/';
+            const text = `${item.char} #${item.displayNo} — ${item.color} | AMABIE-CHAN & YOGEN-CHAN Official Sofvi Archive @p9toys #p9toys\n${shareUrl}`;
+            const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
+
+            const link = document.createElement('a');
+            link.href = intentUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         function handleModalXShare() {
