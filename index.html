@@ -956,8 +956,8 @@
             const toggleBtn = document.getElementById('whether-toggle-btn');
 
             if (mode === 'whether') {
-                if (whetherIframe && !whetherIframe.src) {
-                    whetherIframe.src = 'https://excamperz.p9toys.com/whether/';
+                if (whetherIframe && !whetherIframe.getAttribute('src')) {
+                    whetherIframe.setAttribute('src', 'https://excamperz.p9toys.com/whether/');
                 }
                 whetherContainer?.classList.remove('hidden');
                 mainWrapper?.classList.add('hidden');
